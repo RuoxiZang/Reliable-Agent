@@ -1,0 +1,931 @@
+{
+  "reviews": [
+    {
+      "unit_id": "p003_b0042",
+      "parent_unit_id": null,
+      "page": 3,
+      "llm_score": 0.8,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:28:17.376Z"
+    },
+    {
+      "unit_id": "p005_b0000",
+      "parent_unit_id": null,
+      "page": 5,
+      "llm_score": 0.85,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:28:33.472Z"
+    },
+    {
+      "unit_id": "p005_b0001",
+      "parent_unit_id": null,
+      "page": 5,
+      "llm_score": 0.92,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:28:44.268Z"
+    },
+    {
+      "unit_id": "p006_b0003",
+      "parent_unit_id": null,
+      "page": 6,
+      "llm_score": 0.72,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:29:28.065Z"
+    },
+    {
+      "unit_id": "p007_b0003",
+      "parent_unit_id": null,
+      "page": 7,
+      "llm_score": 0.75,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:30:16.062Z"
+    },
+    {
+      "unit_id": "p009_b0003_s01",
+      "parent_unit_id": "p009_b0003",
+      "page": 9,
+      "llm_score": 0.3,
+      "body_row_ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "表头就解析的不对",
+      "updated_at": "2026-11-08T14:34:09.663Z"
+    },
+    {
+      "unit_id": "p009_b0003_s02",
+      "parent_unit_id": "p009_b0003",
+      "page": 9,
+      "llm_score": 0.45,
+      "body_row_ids": [
+        8,
+        9,
+        10
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "表头就解析的不对",
+      "updated_at": "2026-11-08T14:34:18.615Z"
+    },
+    {
+      "unit_id": "p009_b0003_s03",
+      "parent_unit_id": "p009_b0003",
+      "page": 9,
+      "llm_score": 0.3,
+      "body_row_ids": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "表头就解析的不对",
+      "updated_at": "2026-11-08T14:34:26.615Z"
+    },
+    {
+      "unit_id": "p009_b0003_s04",
+      "parent_unit_id": "p009_b0003",
+      "page": 9,
+      "llm_score": 0.15,
+      "body_row_ids": [
+        16,
+        17,
+        18
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "表头就解析的不对",
+      "updated_at": "2026-11-08T14:34:31.843Z"
+    },
+    {
+      "unit_id": "p009_b0003_s05",
+      "parent_unit_id": "p009_b0003",
+      "page": 9,
+      "llm_score": 0.45,
+      "body_row_ids": [
+        19,
+        20,
+        21
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "表头就解析的不对",
+      "updated_at": "2026-11-08T14:34:36.668Z"
+    },
+    {
+      "unit_id": "p010_b0002_s01",
+      "parent_unit_id": "p010_b0002",
+      "page": 10,
+      "llm_score": 0.12,
+      "body_row_ids": [
+        3,
+        4,
+        5
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "数字解析得不对",
+      "updated_at": "2026-11-08T14:35:19.303Z"
+    },
+    {
+      "unit_id": "p010_b0002_s02",
+      "parent_unit_id": "p010_b0002",
+      "page": 10,
+      "llm_score": 0.65,
+      "body_row_ids": [
+        6
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "3的格式没有解析对",
+      "updated_at": "2026-11-08T14:35:44.036Z"
+    },
+    {
+      "unit_id": "p010_b0002_s03",
+      "parent_unit_id": "p010_b0002",
+      "page": 10,
+      "llm_score": 0.95,
+      "body_row_ids": [
+        7
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "Final human annotation accepts this subunit as reliable for the project.",
+      "review_basis": "User-directed final manual annotation revision.",
+      "review_revision_date": "2026-12-11"
+    },
+    {
+      "unit_id": "p010_b0003_s01",
+      "parent_unit_id": "p010_b0003",
+      "page": 10,
+      "llm_score": 0.1,
+      "body_row_ids": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:36:50.468Z"
+    },
+    {
+      "unit_id": "p010_b0003_s02",
+      "parent_unit_id": "p010_b0003",
+      "page": 10,
+      "llm_score": 0,
+      "body_row_ids": [
+        7,
+        8,
+        9
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:37:06.050Z"
+    },
+    {
+      "unit_id": "p010_b0003_s03",
+      "parent_unit_id": "p010_b0003",
+      "page": 10,
+      "llm_score": 0.25,
+      "body_row_ids": [
+        10,
+        11,
+        12
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:37:14.094Z"
+    },
+    {
+      "unit_id": "p010_b0003_s04",
+      "parent_unit_id": "p010_b0003",
+      "page": 10,
+      "llm_score": 0,
+      "body_row_ids": [
+        13
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:37:38.088Z"
+    },
+    {
+      "unit_id": "p011_b0002_s01",
+      "parent_unit_id": "p011_b0002",
+      "page": 11,
+      "llm_score": 0.6,
+      "body_row_ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:42:25.471Z"
+    },
+    {
+      "unit_id": "p011_b0002_s02",
+      "parent_unit_id": "p011_b0002",
+      "page": 11,
+      "llm_score": 0.95,
+      "body_row_ids": [
+        11,
+        12,
+        13
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "最后一行应该是五个column全合并",
+      "updated_at": "2026-11-08T14:43:01.995Z"
+    },
+    {
+      "unit_id": "p011_b0003_s01",
+      "parent_unit_id": "p011_b0003",
+      "page": 11,
+      "llm_score": 0.92,
+      "body_row_ids": [
+        3
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:43:58.813Z"
+    },
+    {
+      "unit_id": "p011_b0003_s02",
+      "parent_unit_id": "p011_b0003",
+      "page": 11,
+      "llm_score": 0,
+      "body_row_ids": [
+        4
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "应该和上一行的global transfer共同组成标题",
+      "updated_at": "2026-11-08T14:43:52.816Z"
+    },
+    {
+      "unit_id": "p012_b0002_s01",
+      "parent_unit_id": "p012_b0002",
+      "page": 12,
+      "llm_score": 0.25,
+      "body_row_ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:44:19.481Z"
+    },
+    {
+      "unit_id": "p012_b0002_s02",
+      "parent_unit_id": "p012_b0002",
+      "page": 12,
+      "llm_score": 0.92,
+      "body_row_ids": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T14:44:44.970Z"
+    },
+    {
+      "unit_id": "p013_b0002",
+      "parent_unit_id": null,
+      "page": 13,
+      "llm_score": 0.95,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:03:02.976Z"
+    },
+    {
+      "unit_id": "p014_b0001",
+      "parent_unit_id": null,
+      "page": 14,
+      "llm_score": 0.82,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:03:13.418Z"
+    },
+    {
+      "unit_id": "p015_b0002",
+      "parent_unit_id": null,
+      "page": 15,
+      "llm_score": 0.78,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:03:18.999Z"
+    },
+    {
+      "unit_id": "p015_b0004",
+      "parent_unit_id": null,
+      "page": 15,
+      "llm_score": 0.95,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:03:23.615Z"
+    },
+    {
+      "unit_id": "p015_b0006_s01",
+      "parent_unit_id": "p015_b0006",
+      "page": 15,
+      "llm_score": 0.12,
+      "body_row_ids": [
+        3
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "行标题都没解析对",
+      "updated_at": "2026-11-08T15:03:49.533Z"
+    },
+    {
+      "unit_id": "p015_b0006_s02",
+      "parent_unit_id": "p015_b0006",
+      "page": 15,
+      "llm_score": 0.12,
+      "body_row_ids": [
+        4
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "行标题都没解析对",
+      "updated_at": "2026-11-08T15:03:56.278Z"
+    },
+    {
+      "unit_id": "p016_b0002",
+      "parent_unit_id": null,
+      "page": 16,
+      "llm_score": 0.75,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:04:33.921Z"
+    },
+    {
+      "unit_id": "p017_b0001",
+      "parent_unit_id": null,
+      "page": 17,
+      "llm_score": 0.78,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:04:49.846Z"
+    },
+    {
+      "unit_id": "p018_b0001_s01",
+      "parent_unit_id": "p018_b0001",
+      "page": 18,
+      "llm_score": 0.95,
+      "body_row_ids": [
+        3
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:05:21.593Z"
+    },
+    {
+      "unit_id": "p018_b0001_s02",
+      "parent_unit_id": "p018_b0001",
+      "page": 18,
+      "llm_score": 0.95,
+      "body_row_ids": [
+        4,
+        5
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:06:08.682Z"
+    },
+    {
+      "unit_id": "p018_b0001_s03",
+      "parent_unit_id": "p018_b0001",
+      "page": 18,
+      "llm_score": 0.95,
+      "body_row_ids": [
+        6,
+        7
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:06:11.810Z"
+    },
+    {
+      "unit_id": "p018_b0001_s04",
+      "parent_unit_id": "p018_b0001",
+      "page": 18,
+      "llm_score": 0.95,
+      "body_row_ids": [
+        8,
+        9
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:06:16.160Z"
+    },
+    {
+      "unit_id": "p018_b0001_s05",
+      "parent_unit_id": "p018_b0001",
+      "page": 18,
+      "llm_score": 0.95,
+      "body_row_ids": [
+        10
+      ],
+      "header_row_ids": [
+        0,
+        1,
+        2
+      ],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:06:20.226Z"
+    },
+    {
+      "unit_id": "p019_b0005_s01",
+      "parent_unit_id": "p019_b0005",
+      "page": 19,
+      "llm_score": 0.65,
+      "body_row_ids": [
+        2,
+        3,
+        4
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "行标题解析错误",
+      "updated_at": "2026-11-08T15:06:56.682Z"
+    },
+    {
+      "unit_id": "p019_b0005_s02",
+      "parent_unit_id": "p019_b0005",
+      "page": 19,
+      "llm_score": 0.55,
+      "body_row_ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "行标题解析错误",
+      "updated_at": "2026-11-08T15:07:11.329Z"
+    },
+    {
+      "unit_id": "p019_b0005_s03",
+      "parent_unit_id": "p019_b0005",
+      "page": 19,
+      "llm_score": 0.3,
+      "body_row_ids": [
+        32
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "行标题解析错误",
+      "updated_at": "2026-11-08T15:07:15.877Z"
+    },
+    {
+      "unit_id": "p019_b0005_s04",
+      "parent_unit_id": "p019_b0005",
+      "page": 19,
+      "llm_score": 0.55,
+      "body_row_ids": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "行标题解析错误",
+      "updated_at": "2026-11-08T15:07:24.968Z"
+    },
+    {
+      "unit_id": "p019_b0006",
+      "parent_unit_id": null,
+      "page": 19,
+      "llm_score": 0.95,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "整表不可靠，列标题划分错误",
+      "updated_at": "2026-11-08T15:08:04.770Z"
+    },
+    {
+      "unit_id": "p020_b0003",
+      "parent_unit_id": null,
+      "page": 20,
+      "llm_score": 0.86,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:08:20.803Z"
+    },
+    {
+      "unit_id": "p020_b0005_s01",
+      "parent_unit_id": "p020_b0005",
+      "page": 20,
+      "llm_score": 0.6,
+      "body_row_ids": [
+        2,
+        3,
+        4
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:10:07.406Z"
+    },
+    {
+      "unit_id": "p020_b0005_s02",
+      "parent_unit_id": "p020_b0005",
+      "page": 20,
+      "llm_score": 0.55,
+      "body_row_ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:10:11.803Z"
+    },
+    {
+      "unit_id": "p020_b0005_s03",
+      "parent_unit_id": "p020_b0005",
+      "page": 20,
+      "llm_score": 0.65,
+      "body_row_ids": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "unreliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:10:16.574Z"
+    },
+    {
+      "unit_id": "p020_b0005_s04",
+      "parent_unit_id": "p020_b0005",
+      "page": 20,
+      "llm_score": 0.74,
+      "body_row_ids": [
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:10:23.306Z"
+    },
+    {
+      "unit_id": "p020_b0005_s05",
+      "parent_unit_id": "p020_b0005",
+      "page": 20,
+      "llm_score": 0.95,
+      "body_row_ids": [
+        45,
+        46
+      ],
+      "header_row_ids": [
+        0,
+        1
+      ],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:10:28.527Z"
+    },
+    {
+      "unit_id": "p021_b0003",
+      "parent_unit_id": null,
+      "page": 21,
+      "llm_score": 0.85,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:10:52.098Z"
+    },
+    {
+      "unit_id": "p021_b0004",
+      "parent_unit_id": null,
+      "page": 21,
+      "llm_score": 0.78,
+      "body_row_ids": [],
+      "header_row_ids": [],
+      "dependency_row_ids": [],
+      "verdict": "reliable",
+      "notes": "",
+      "updated_at": "2026-11-08T15:11:01.052Z"
+    },
+    {
+      "unit_id": "p008_b0002",
+      "page": 8,
+      "review_scope": "whole_table",
+      "verdict": "reliable",
+      "reviewed_by": "user",
+      "notes": "用户人工核对后确认该整表可信。",
+      "score_source": "evaluation/table_vision_logical_rows/results.json"
+    }
+  ],
+  "note": "Final human review labels for the submission; earlier project annotations are retained outside this submission."
+}

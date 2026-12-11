@@ -1,0 +1,73 @@
+{
+  "threshold": 0.7,
+  "distribution": {
+    "footer": {
+      "total": 2,
+      "above_threshold": 0,
+      "below_threshold": 2
+    },
+    "header": {
+      "total": 19,
+      "above_threshold": 0,
+      "below_threshold": 19
+    },
+    "index": {
+      "total": 2,
+      "above_threshold": 2,
+      "below_threshold": 0
+    },
+    "page_footnote": {
+      "total": 9,
+      "above_threshold": 4,
+      "below_threshold": 5
+    },
+    "page_number": {
+      "total": 32,
+      "above_threshold": 0,
+      "below_threshold": 32
+    },
+    "paragraph_title": {
+      "total": 30,
+      "above_threshold": 29,
+      "below_threshold": 1
+    },
+    "table": {
+      "total": 16,
+      "above_threshold": 7,
+      "below_threshold": 9
+    },
+    "table_subunit": {
+      "total": 34,
+      "above_threshold": 2,
+      "below_threshold": 32
+    },
+    "text": {
+      "total": 61,
+      "above_threshold": 60,
+      "below_threshold": 1
+    }
+  },
+  "strict_human_label_confusion": {
+    "table": {
+      "FN": 8,
+      "TP": 7,
+      "TN": 1
+    },
+    "table_subunit": {
+      "TN": 25,
+      "TP": 2,
+      "FN": 7
+    }
+  },
+  "whole_table_acceptance": {
+    "reliable": 7,
+    "accepted": 7,
+    "total": 7
+  },
+  "subunit_acceptance": {
+    "strict_reliable": 2,
+    "accepted": 2,
+    "total": 2
+  },
+  "review_basis": "Final human labels, including the user-directed final annotation update."
+}

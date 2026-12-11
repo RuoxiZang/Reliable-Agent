@@ -1,0 +1,144 @@
+{
+  "input_pdf": "/Users/ruoxizang/Desktop/IP2/code/pdf/20231101-guide.pdf",
+  "pdf_name": "20231101-guide.pdf",
+  "tier": "standard",
+  "ocr_mode": "auto",
+  "page_range": "all",
+  "parsed_pages": 21,
+  "unit_count": 181,
+  "parse_time_seconds": 195.82,
+  "mineru_metadata": {
+    "file_suffix": "pdf",
+    "producer": {
+      "name": "mineru",
+      "version": "4.0.0"
+    },
+    "document": {
+      "languages": [
+        "en-US"
+      ],
+      "created_at": "2023-09-07T11:38:09+08:00",
+      "modified_at": "2023-09-07T11:38:10+08:00",
+      "creator_application": "Adobe InDesign 15.0 (Windows)",
+      "producer_application": "macOS Version 14.6 (Build 23G80) Quartz PDFContext, AppendMode 1.1",
+      "page_count": 21,
+      "page_count_kind": "physical"
+    }
+  },
+  "mineru_extensions": {
+    "mineru": {
+      "tier": "standard",
+      "parse_mode": "txt"
+    },
+    "docvortex_layout": {
+      "version": 1,
+      "pages": [
+        {
+          "page_idx": 0,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 1,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 2,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 3,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 4,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 5,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 6,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 7,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 8,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 9,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 10,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 11,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 12,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 13,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 14,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 15,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 16,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 17,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 18,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 19,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        },
+        {
+          "page_idx": 20,
+          "width_pt": 841.8900146484375,
+          "height_pt": 595.2760009765625
+        }
+      ]
+    }
+  }
+}

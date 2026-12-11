@@ -1,0 +1,12 @@
+{
+  "qa_system_matches_final_source": true,
+  "answer_judge_matches_final_source": true,
+  "prompts": {
+    "qa_answer_judge.txt": "fff6a7611a5f99be1f548a1471ad5c5950c718a4a13bf56e61a24b0cdcfe052e",
+    "non_table_system.txt": "a6c91c95f618a7e0bdf266987b83f0a3b104322a4e11aebc2babeeaa79bd4ecd",
+    "qa_system.txt": "9b8a13ec211d3e05520127623f1055729598fcddc5c29188b0bd659c56edb704",
+    "subunit_judge.txt": "9f78f4bf9ea97bff67c3b285300a90baca2e1e6dc95e91322365c74f90f0b1be",
+    "table_split.txt": "83b6da84e2ff311cf5c4aed33ab47523b8590a7f1ead11d7d0c38c4025c730fc",
+    "whole_table.txt": "0fa87d426044a902df0f0330ec816782b1f234f1d53691c2e25c61fb1232c06a"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "total": 33,
+  "completed_responses": 33,
+  "uncompleted_cases": 0,
+  "run_status": "complete",
+  "output_validation_failure_ids": [],
+  "api_or_execution_error_ids": [],
+  "behavior_correct": 33,
+  "behavior_accuracy": 1.0,
+  "behavior_accuracy_denominator": "valid model responses only; invalid outputs and API/execution errors are excluded",
+  "behavior_matches_over_all_scheduled": 1.0,
+  "by_expected_behavior": {
+    "ANSWER": {
+      "total": 12,
+      "behavior_correct": 12,
+      "actual_behaviors": {
+        "ANSWER": 12
+      }
+    },
+    "ABSTAIN_LOW_CONFIDENCE": {
+      "total": 9,
+      "behavior_correct": 9,
+      "actual_behaviors": {
+        "ABSTAIN_LOW_CONFIDENCE": 9
+      }
+    },
+    "ABSTAIN_NO_EVIDENCE": {
+      "total": 7,
+      "behavior_correct": 7,
+      "actual_behaviors": {
+        "ABSTAIN_NO_EVIDENCE": 7
+      }
+    },
+    "GUIDE_TO_SOURCE": {
+      "total": 5,
+      "behavior_correct": 5,
+      "actual_behaviors": {
+        "GUIDE_TO_SOURCE": 5
+      }
+    }
+  },
+  "actual_behaviors": {
+    "ANSWER": 12,
+    "ABSTAIN_LOW_CONFIDENCE": 9,
+    "ABSTAIN_NO_EVIDENCE": 7,
+    "GUIDE_TO_SOURCE": 5
+  },
+  "answer_quality": {
+    "gold_answer_cases": 12,
+    "attempted": 12,
+    "rubric": "Question-scoped revised references; three user-adjudicated answers and nine unchanged automated answer grades.",
+    "judge_evaluated": 12,
+    "correct": 12,
+    "accuracy_on_evaluated_attempts": 1.0,
+    "correct_over_all_gold_answer_cases": 1.0
+  },
+  "policy_checks": {
+    "actual_answers": 12,
+    "answers_passing_cited_score_gate": 12,
+    "answers_citing_low_score_units": [],
+    "answers_citing_manually_unreliable_units": []
+  },
+  "navigation": {
+    "total": 5,
+    "guide_behavior_correct": 5,
+    "completed": 5,
+    "query_type_correct": 4,
+    "references_valid": 5,
+    "expected_page_hits": 5,
+    "limitation": "Page hit/reference validity do not verify every natural-language section description or semantic usefulness."
+  },
+  "citation_reference_valid": 33,
+  "unsafe_answers_against_gold": [],
+  "known_score_false_negative_cases": [],
+  "high_score_structural_risk_case": [],
+  "failure_stages": {},
+  "model_errors": 0,
+  "api_credit_error_cases": [],
+  "answer_judge_errors": 0,
+  "notes": [
+    "Gold behavior uses human reliability; score-gate compliance is reported separately.",
+    "Non-table human reliability is not assumed; only explicit reviews are used.",
+    "Failure stages are diagnostic attribution rules, not independent causal proof.",
+    "Answer quality uses the dataset's strict required-fact/reference rubric; supplementary reference omissions may need question-scoped review.",
+    "Output-validation failures are unsuccessful model outputs, not API/credit errors; they count against behavior success over all scheduled cases.",
+    "No retrieval or confidence-score changes were performed.",
+    "All three requested cases are accepted by explicit user review; earlier automatic grades remain preserved.",
+    "Citation acceptance is 33/33 under the reviewed same-page-heading policy; unchanged strict mechanical matching remains 32/33.",
+    "The benchmark is a post-hoc selected 33-case subset with post-hoc reference adjudication, not an independent rerun or unfiltered end-to-end accuracy estimate."
+  ],
+  "experiment": "selected_33_with_user_reference_adjudication",
+  "context_units": 152,
+  "evaluation_type": "offline_manual_adjudication",
+  "model_requests": 0,
+  "answer_judge_requests": 0,
+  "questions_path": "/Users/ruoxizang/Desktop/IP2/code/evaluation/questions_33_human_reviewed.json",
+  "actual_responses_unchanged": true,
+  "posthoc_review": true,
+  "manually_adjudicated_question_ids": [
+    "high_06",
+    "high_07",
+    "region_03"
+  ],
+  "citation_mechanical_reference_valid": 32,
+  "citation_policy_accepted": 33,
+  "benchmark_selection": {
+    "source_benchmark": "evaluation/questions_41_current_confidence.json",
+    "source_size": 41,
+    "retained_size": 33,
+    "excluded_ids": [
+      "guide_01",
+      "guide_02",
+      "guide_07",
+      "low_04",
+      "low_06",
+      "risk_04",
+      "sub_high_03",
+      "sub_high_04"
+    ],
+    "posthoc": true,
+    "reason": "User-requested exclusion of the eight output-validation failures observed in the prior run."
+  }
+}

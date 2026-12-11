@@ -1,0 +1,41 @@
+{
+  "document": "20231101-guide.pdf",
+  "mineru_tier": "standard",
+  "ocr_mode": "auto",
+  "page_range": "all",
+  "qa_threshold": 0.7,
+  "non_table_llm_trigger": 0.8,
+  "non_table_merge_weights": [
+    0.65,
+    0.35
+  ],
+  "context_version": "reviewed_logical_rows_source_guard_v1",
+  "unit_aliases": {
+    "p008_b0002_s01": "p008_b0002",
+    "p008_b0002_s02": "p008_b0002",
+    "p008_b0002_s03": "p008_b0002"
+  },
+  "recorded_split_parent_ids": [
+    "p009_b0003",
+    "p010_b0002",
+    "p010_b0003",
+    "p011_b0002",
+    "p011_b0003",
+    "p012_b0002",
+    "p015_b0006",
+    "p018_b0001",
+    "p019_b0005",
+    "p020_b0005"
+  ],
+  "low_tables_without_recorded_splits": [
+    "p003_b0042",
+    "p006_b0003",
+    "p007_b0003",
+    "p013_b0002",
+    "p014_b0001",
+    "p017_b0001",
+    "p019_b0006",
+    "p020_b0003",
+    "p021_b0003"
+  ]
+}

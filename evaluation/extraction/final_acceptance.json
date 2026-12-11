@@ -1,0 +1,96 @@
+{
+  "high_units": [
+    {
+      "unit_id": "p005_b0000",
+      "page": 5,
+      "type": "table",
+      "confidence_score": 0.95,
+      "final_acceptance": "reliable",
+      "reason": "Confirmed reliable by human review.",
+      "human_verdict": "reliable"
+    },
+    {
+      "unit_id": "p005_b0001",
+      "page": 5,
+      "type": "table",
+      "confidence_score": 0.95,
+      "final_acceptance": "reliable",
+      "reason": "Confirmed reliable by human review.",
+      "human_verdict": "reliable"
+    },
+    {
+      "unit_id": "p008_b0002",
+      "page": 8,
+      "type": "table",
+      "confidence_score": 0.78,
+      "final_acceptance": "reliable",
+      "reason": "Confirmed reliable by human review.",
+      "human_verdict": "reliable"
+    },
+    {
+      "unit_id": "p010_b0002_s03",
+      "page": 10,
+      "type": "table_subunit",
+      "confidence_score": 0.95,
+      "final_acceptance": "reliable",
+      "reason": "Confirmed reliable by the user final manual annotation.",
+      "human_verdict": "reliable"
+    },
+    {
+      "unit_id": "p012_b0002_s02",
+      "page": 12,
+      "type": "table_subunit",
+      "confidence_score": 0.95,
+      "final_acceptance": "reliable",
+      "reason": "Confirmed reliable by human review.",
+      "human_verdict": "reliable"
+    },
+    {
+      "unit_id": "p015_b0002",
+      "page": 15,
+      "type": "table",
+      "confidence_score": 0.8,
+      "final_acceptance": "reliable",
+      "reason": "Confirmed reliable by human review.",
+      "human_verdict": "reliable"
+    },
+    {
+      "unit_id": "p015_b0004",
+      "page": 15,
+      "type": "table",
+      "confidence_score": 0.95,
+      "final_acceptance": "reliable",
+      "reason": "Confirmed reliable by human review.",
+      "human_verdict": "reliable"
+    },
+    {
+      "unit_id": "p016_b0002",
+      "page": 16,
+      "type": "table",
+      "confidence_score": 0.88,
+      "final_acceptance": "reliable",
+      "reason": "Confirmed reliable by human review.",
+      "human_verdict": "reliable"
+    },
+    {
+      "unit_id": "p021_b0004",
+      "page": 21,
+      "type": "table",
+      "confidence_score": 0.95,
+      "final_acceptance": "reliable",
+      "reason": "Confirmed reliable by human review.",
+      "human_verdict": "reliable"
+    }
+  ],
+  "whole_tables": {
+    "reliable": 7,
+    "accepted": 7,
+    "total": 7
+  },
+  "table_subunits": {
+    "strict_reliable": 2,
+    "accepted": 2,
+    "total": 2
+  },
+  "review_basis": "Final human-reviewed submission labels; includes the user-directed final annotation update."
+}

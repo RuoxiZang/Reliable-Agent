@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "api_requests": 0,
+  "checks": [
+    {
+      "command": "python -m src.preprocess --help",
+      "returncode": 0
+    },
+    {
+      "command": "python -m src.qa_agent --help",
+      "returncode": 0
+    },
+    {
+      "command": "python -m src.qa_agent --batch evaluation/qa/questions.json --dry-run",
+      "returncode": 0
+    }
+  ],
+  "source_modules_parsed": 20,
+  "mocked_checks": [
+    "Five-stage preprocessing orchestration and supplied PDF propagation",
+    "Batch dispatch without interactive client construction",
+    "New table parent: automatic plan, independent subunit assessment and lossless row coverage",
+    "Generic context assembly: 152 units, 104 scores >= 0.70, content unchanged",
+    "Document-specific QA prompt; original document prompt unchanged"
+  ],
+  "recorded_artifacts_hash_verified": 74,
+  "note": "Static checks, input dry-run and mocked calls only. MinerU and live APIs were not run."
+}

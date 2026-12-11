@@ -1,0 +1,7 @@
+{
+  "basis": "User confirmation in the project conversation that non-table confidence assignments were acceptable.",
+  "qa_eligible_non_table_units": 102,
+  "above_threshold_non_table_units": 95,
+  "itemwise_independent_annotation_sheet_supplied": false,
+  "note": "This is a qualitative developer/user confirmation, not an independent calibrated accuracy measurement."
+}

@@ -1,0 +1,11 @@
+{
+  "active_code_paths": "Resolved from src.paths.ROOT within this package.",
+  "visual_paths": "Recorded results use package-local images. Fresh preprocessing renders the supplied PDF and passes its page images between stages; configs/table_assets.json is a recorded asset index only.",
+  "immutable_origin_metadata": [
+    "output/qa_context/llm_context_units_final.json: source",
+    "output/parsing/manifest.json: input_pdf",
+    "evaluation/qa/questions.json: source-benchmark/revision history",
+    "evaluation/qa/recorded_summary.json: questions_path"
+  ],
+  "note": "These documentary strings identify original generation artifacts. No submitted command opens them; historical source datasets/results are intentionally omitted."
+}

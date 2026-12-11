@@ -1,0 +1,66 @@
+[
+  {
+    "source": "confidence_estimation.py",
+    "destination": "src/confidence_estimation.py",
+    "adaptation": "Current definitions retained; imports/paths made submission-local; unused command-line modes omitted."
+  },
+  {
+    "source": "reliable_agent/table_subunits.py",
+    "destination": "src/table_subunits.py",
+    "adaptation": "Current definitions retained; imports/paths made submission-local; unused command-line modes omitted."
+  },
+  {
+    "source": "reliable_agent/table_column_coverage.py",
+    "destination": "src/table_column_coverage.py",
+    "adaptation": "Current definitions retained; imports/paths made submission-local; unused command-line modes omitted."
+  },
+  {
+    "source": "reliable_agent/table_logical_rows.py",
+    "destination": "src/table_logical_rows.py",
+    "adaptation": "Current definitions retained; imports/paths made submission-local; unused command-line modes omitted."
+  },
+  {
+    "source": "reliable_agent/table_quality_gate.py",
+    "destination": "src/table_quality_gate.py",
+    "adaptation": "Current definitions retained; imports/paths made submission-local; unused command-line modes omitted."
+  },
+  {
+    "source": "reliable_agent/table_source_guard.py",
+    "destination": "src/table_source_guard.py",
+    "adaptation": "Current definitions retained; imports/paths made submission-local; unused command-line modes omitted."
+  },
+  {
+    "source": "reliable_agent/env.py",
+    "destination": "src/env.py",
+    "adaptation": "Current definitions retained; imports/paths made submission-local; unused command-line modes omitted."
+  },
+  {
+    "source": "test_mineru.py",
+    "destination": "src/parse_units.py",
+    "adaptation": "Current definitions retained; imports/paths made submission-local; unused command-line modes omitted."
+  },
+  {
+    "source": "evaluation/build_final_confidence_context.py",
+    "destination": "src/context_core.py",
+    "adaptation": "Current definitions retained; imports/paths made submission-local; unused command-line modes omitted."
+  },
+  {
+    "source": "evaluation/evaluate_adaptive_tables.py",
+    "destination": "src/visual_client.py",
+    "adaptation": "Current definitions retained; imports/paths made submission-local; unused command-line modes omitted."
+  },
+  {
+    "source": "evaluation/evaluate_full_context.py",
+    "destination": "src/evaluate_qa.py",
+    "adaptation": "Current QA policy, validation and evaluation retained; final 33-case paths; prompts externalized."
+  },
+  {
+    "source": "reliable_agent/qa_agent.py",
+    "destination": "src/qa_agent.py",
+    "adaptation": "Current definitions retained; imports/paths made submission-local; unused command-line modes omitted."
+  },
+  {
+    "destination": "src/preprocess.py and src/qa_agent.py",
+    "adaptation": "Two user-facing entrypoints: PDF-to-context and interactive/single/batch full-context QA. Fresh preprocessing uses supplied PDF images, proposes low-table partitions dynamically, and assembles a document-specific context. Removed auxiliary offline report/replay entrypoints; formal recorded data and effective prompts unchanged."
+  }
+]

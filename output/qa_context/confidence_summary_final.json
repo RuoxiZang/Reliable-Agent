@@ -1,0 +1,169 @@
+{
+  "llm_trigger_threshold": 0.8,
+  "qa_threshold": 0.7,
+  "removed_rule": "fragmented_short_tokens",
+  "known_page_risk_penalty_enabled": false,
+  "all_units": {
+    "total": 205,
+    "pass": 104,
+    "below": 101,
+    "pass_percent": 50.73,
+    "by_type": {
+      "footer": {
+        "total": 2,
+        "pass": 0,
+        "below": 2,
+        "pass_percent": 0.0
+      },
+      "header": {
+        "total": 19,
+        "pass": 0,
+        "below": 19,
+        "pass_percent": 0.0
+      },
+      "index": {
+        "total": 2,
+        "pass": 2,
+        "below": 0,
+        "pass_percent": 100.0
+      },
+      "page_footnote": {
+        "total": 9,
+        "pass": 4,
+        "below": 5,
+        "pass_percent": 44.44
+      },
+      "page_number": {
+        "total": 32,
+        "pass": 0,
+        "below": 32,
+        "pass_percent": 0.0
+      },
+      "paragraph_title": {
+        "total": 30,
+        "pass": 29,
+        "below": 1,
+        "pass_percent": 96.67
+      },
+      "table": {
+        "total": 16,
+        "pass": 7,
+        "below": 9,
+        "pass_percent": 43.75
+      },
+      "table_subunit": {
+        "total": 34,
+        "pass": 2,
+        "below": 32,
+        "pass_percent": 5.88
+      },
+      "text": {
+        "total": 61,
+        "pass": 60,
+        "below": 1,
+        "pass_percent": 98.36
+      }
+    }
+  },
+  "eligible_units": {
+    "total": 152,
+    "pass": 104,
+    "below": 48,
+    "pass_percent": 68.42,
+    "by_type": {
+      "index": {
+        "total": 2,
+        "pass": 2,
+        "below": 0,
+        "pass_percent": 100.0
+      },
+      "page_footnote": {
+        "total": 9,
+        "pass": 4,
+        "below": 5,
+        "pass_percent": 44.44
+      },
+      "paragraph_title": {
+        "total": 30,
+        "pass": 29,
+        "below": 1,
+        "pass_percent": 96.67
+      },
+      "table": {
+        "total": 16,
+        "pass": 7,
+        "below": 9,
+        "pass_percent": 43.75
+      },
+      "table_subunit": {
+        "total": 34,
+        "pass": 2,
+        "below": 32,
+        "pass_percent": 5.88
+      },
+      "text": {
+        "total": 61,
+        "pass": 60,
+        "below": 1,
+        "pass_percent": 98.36
+      }
+    }
+  },
+  "non_table_llm_judgments": 12,
+  "non_table_refresh_requested": false,
+  "non_table_judgments_requested_this_run": 0,
+  "excluded_noise_units": 53,
+  "table_selection": {
+    "retained_high_whole": [
+      "p005_b0000",
+      "p005_b0001",
+      "p008_b0002",
+      "p015_b0002",
+      "p015_b0004",
+      "p016_b0002",
+      "p021_b0004"
+    ],
+    "split_parents": [
+      "p009_b0003",
+      "p010_b0002",
+      "p010_b0003",
+      "p011_b0002",
+      "p011_b0003",
+      "p012_b0002",
+      "p015_b0006",
+      "p018_b0001",
+      "p019_b0005",
+      "p020_b0005"
+    ],
+    "low_whole_without_subunits": [
+      "p003_b0042",
+      "p006_b0003",
+      "p007_b0003",
+      "p013_b0002",
+      "p014_b0001",
+      "p017_b0001",
+      "p019_b0006",
+      "p020_b0003",
+      "p021_b0003"
+    ],
+    "superseded_subunits": [
+      "p008_b0002_s01",
+      "p008_b0002_s02",
+      "p008_b0002_s03"
+    ]
+  },
+  "methods": {
+    "rule_based_v0": 90,
+    "rule_based_v0+azure_llm_judge_v0": 12,
+    "whole_table_visual_judge": 16,
+    "independent_visual_subunit_judge": 34
+  },
+  "notes": [
+    "Non-table reviewed scores reused unchanged unless --refresh-non-tables is explicitly supplied; original trigger <=0.80 plus severe issues.",
+    "Noise retains rule scores but is excluded from text judge and QA context.",
+    "Latest logical-row whole-table scores and source-guard subunit scores reused without new visual judgments.",
+    "High whole tables replace their children; low tables without scored children remain whole and low for source guidance.",
+    "Human review labels are not used to set scores.",
+    "Agent default context filenames are updated; historical QA responses and expected labels are unchanged."
+  ]
+}

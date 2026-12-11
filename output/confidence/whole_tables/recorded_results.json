@@ -1,0 +1,2839 @@
+[
+  {
+    "unit_id": "p003_b0042",
+    "page": 3,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_2_table_body_42.jpg",
+    "page_image": "output/parsing/pages/page_003.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.69,
+      "overall_score": 0.69,
+      "rationale": "Table structure and cell-to-column mapping are preserved and most checkmarks and row labels match the image. Errors are limited to textual formatting of check+footnote markers (raw LaTeX/$ wrappers and inconsistent representations) which are minor but may affect automated downstream use. No source rows were split across multiple parsed rows.",
+      "errors": [
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Cells that have a check with a small superscript footnote (for example 'Buy insurance' shows a check with a small superscript 2 in the Mobile and Self-service columns; other rows show superscript 3,4,5,6 near checks).",
+          "extracted_observation": "These marked checks were extracted as raw LaTeX/TeX fragments such as \"$\\\\checkmark^2$\", \"$\\\\checkmark^3$\", \"$\\\\checkmark^4$\", \"$\\\\checkmark^5$\", \"$\\\\checkmark^6$\" in several cells (e.g. r11_c2, r11_c5, r12_c3, r12_c4, r16_c5, r14_c2).",
+          "impact": "Minor. Human readers can infer the footnote markers, but the raw LaTeX renders the cell text inconsistent and can break automated rule-based processing or normalization of footnote markers and checkmarks."
+        },
+        {
+          "kind": "addition|text",
+          "severity": "minor",
+          "source_observation": "Checkmarks in the image are rendered as simple ticks (✓) with small superscript numbers for footnotes; formatting is consistent visually.",
+          "extracted_observation": "The extraction mixes plain checkmarks (✓) and LaTeX-encoded checkmarks (\"$\\\\checkmark^n$\") across cells (inconsistent representation). Some extracted cells also include extra surrounding whitespace and $ characters (e.g. ' $\\\\checkmark^3$ ' with spaces).",
+          "impact": "Minor. Inconsistent symbol encoding may cause problems when downstream systems expect a single canonical token for a checkmark or for extracting footnote indices."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "Each row in the image is a single logical service record (e.g., 'Check balance', 'Deposit', 'Withdrawal', etc.). Rows are not visually continued or split across lines; values (checkmarks) are aligned in the corresponding channel columns.",
+        "extracted_observation": "Parsed rows 0 through 22 each correspond to a single source table row; there are no continuation candidate rows and no rows appear split across multiple parsed rows.",
+        "reason": "One-to-one mapping preserved for each source row; values remain attached to their header columns. No structural row-splitting detected.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Each listed service appears as a single logical line in the source image (distinct service label at left, a single horizontal band per service containing checks in channel columns).",
+            "extracted_observation": "Each corresponding parsed_row (IDs above) contains the full service label in the first cell and its channel values in the same parsed row; no service label/value pair is split across multiple parsed rows.",
+            "reason": "The parser preserved row boundaries and attached values to the correct row for all items."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.85,
+        "overall_score": 0.8
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "split_source_record:0"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p005_b0000",
+    "page": 5,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_4_table_body_0.jpg",
+    "page_image": "output/parsing/pages/page_005.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.95,
+      "overall_score": 0.95,
+      "rationale": "Parsed table preserves all rows, page numbers, and the association of multi-line items to their table cells. Differences are limited to concatenated line breaks/spacing and minor punctuation normalization; no material data or mapping errors observed.",
+      "errors": [
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Top entry shows separate visual lines: 'G3.   Mastercard Debit Card' on one line, then separate indented lines 'Annual fee', 'Overseas ATM cash withdrawal', etc.",
+          "extracted_observation": "These lines were concatenated into a single cell value 'G3. Mastercard Debit CardAnnual feeOverseas ATM cash withdrawalLocal ATM cash withdrawalForeign currency transaction feeCard replacement fee' (no line breaks, missing space between 'Card' and 'Annual').",
+          "impact": "Low — content preserved but line breaks/spaces lost; reading is slightly harder but factual association intact."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Multi-line entries such as 'HSBC Premier Mastercard® Credit Card' appear with explicit space between 'Mastercard®' and 'Credit Card' and typographic apostrophes in e.g. \"Banker's report\".",
+          "extracted_observation": "These were concatenated and minimally normalized (e.g. 'HSBC Premier Mastercard®Credit Card' with no space in some parsed strings; apostrophes normalized).",
+          "impact": "Low — wording and meaning preserved; only formatting/punctuation differs."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "The printed table shows a header row ('Item' / 'Page'), then discrete entries: G3 (multi-line), section H heading, and numbered subitems 1–7.2 (each visually a separate record), then section I and its numbered subitems. Multi-line descriptions for single items are visually grouped and not split across separate record lines.",
+        "extracted_observation": "Parsed rows 0–16 map to the same logical records (header row_id 0; G3 row_id 1; H heading row_id 2; items 1–7.2 row_ids 3–10; I heading row_id 11; items 1–5 row_ids 12–16). Each parsed row contains the full multi-line text for that source record rather than being split.",
+        "reason": "Every source logical record (including multi-line descriptions) is represented as a single parsed row — no single source record was split across multiple parsed rows.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              0
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Header row 'Item' spans left columns and 'Page' at right.",
+            "extracted_observation": "Parsed row_id 0 contains header with Item (colspan 2) and Page.",
+            "reason": "Header preserved as one row."
+          },
+          {
+            "parsed_row_ids": [
+              1
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "G3 entry with multiple sub-lines (Annual fee; Overseas ATM cash withdrawal; ...).",
+            "extracted_observation": "Parsed row_id 1 contains all G3 sub-lines concatenated into one cell with page 32.",
+            "reason": "All sub-lines of G3 kept together in one parsed row."
+          },
+          {
+            "parsed_row_ids": [
+              2
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Section heading 'H. SPECIAL PRIVILEGES FOR HSBC JADE' appears as its own visual record.",
+            "extracted_observation": "Parsed row_id 2 contains the H. heading and page 34.",
+            "reason": "Section heading preserved as a single row."
+          },
+          {
+            "parsed_row_ids": [
+              3
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '1. Integrated account services' with sub-line 'Below balance fee'.",
+            "extracted_observation": "Parsed row_id 3 contains both lines together with page 34.",
+            "reason": "Multi-line item preserved in single parsed row."
+          },
+          {
+            "parsed_row_ids": [
+              4
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '2. Payment services' with 'Remittances - Outward payment' and 'Interbank funds transfers'.",
+            "extracted_observation": "Parsed row_id 4 contains all sub-lines with page 34.",
+            "reason": "Multi-line item preserved in single parsed row."
+          },
+          {
+            "parsed_row_ids": [
+              5
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '3. Credit card' and following lines 'HSBC Premier Mastercard® Credit Card' and 'Lost card - replacement fee'.",
+            "extracted_observation": "Parsed row_id 5 contains all those lines with page 34.",
+            "reason": "Multi-line item preserved in single parsed row."
+          },
+          {
+            "parsed_row_ids": [
+              6
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '4. Loan services' with 'Overdraft'.",
+            "extracted_observation": "Parsed row_id 6 contains both lines with page 34.",
+            "reason": "Preserved as one record."
+          },
+          {
+            "parsed_row_ids": [
+              7
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '5. Mortgage services' with multiple sub-lines (Change of Mortgage Plan, Change of repayment plan, etc.).",
+            "extracted_observation": "Parsed row_id 7 contains all sub-lines with page 35.",
+            "reason": "All sub-lines kept in a single parsed row."
+          },
+          {
+            "parsed_row_ids": [
+              8
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '6. Transaction fee for ATMs' with explanatory multi-line text naming applicable cards.",
+            "extracted_observation": "Parsed row_id 8 contains the full multi-line description with page 35.",
+            "reason": "Preserved as single record."
+          },
+          {
+            "parsed_row_ids": [
+              9
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '7.1. General services - all accounts' with a list of sub-items (Cashier's order, Coins changing..., etc.).",
+            "extracted_observation": "Parsed row_id 9 contains all sub-items concatenated with page 35.",
+            "reason": "Multi-line list preserved in one parsed row."
+          },
+          {
+            "parsed_row_ids": [
+              10
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '7.2. General services - overseas services' with page 36.",
+            "extracted_observation": "Parsed row_id 10 contains the line and page 36.",
+            "reason": "Preserved as single record."
+          },
+          {
+            "parsed_row_ids": [
+              11
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Section heading 'I. SPECIAL PRIVILEGES FOR HSBC PREMIER'.",
+            "extracted_observation": "Parsed row_id 11 contains the I. heading and page 37.",
+            "reason": "Section heading preserved as one row."
+          },
+          {
+            "parsed_row_ids": [
+              12
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '1. Integrated account services' and 'Below balance fee' under I.",
+            "extracted_observation": "Parsed row_id 12 contains both lines with page 37.",
+            "reason": "Preserved as single record."
+          },
+          {
+            "parsed_row_ids": [
+              13
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '2. Payment services' with its two sub-lines.",
+            "extracted_observation": "Parsed row_id 13 contains all sub-lines with page 37.",
+            "reason": "Preserved as single record."
+          },
+          {
+            "parsed_row_ids": [
+              14
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '3. Credit card' and its two sub-lines.",
+            "extracted_observation": "Parsed row_id 14 contains the multi-line text with page 37.",
+            "reason": "Preserved as single record."
+          },
+          {
+            "parsed_row_ids": [
+              15
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '4. Loan services' with 'Overdraft'.",
+            "extracted_observation": "Parsed row_id 15 contains both lines with page 37.",
+            "reason": "Preserved as single record."
+          },
+          {
+            "parsed_row_ids": [
+              16
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '5. Mortgage services' with multiple sub-lines under I.",
+            "extracted_observation": "Parsed row_id 16 contains all sub-lines with page 37.",
+            "reason": "Preserved as single record."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.95,
+        "overall_score": 0.95
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": true,
+        "blocked_by": [],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p005_b0001",
+    "page": 5,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_4_table_body_1.jpg",
+    "page_image": "output/parsing/pages/page_005.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.95,
+      "overall_score": 0.95,
+      "rationale": "Table content and row/column mapping are preserved; page numbers match the source. Only minor text concatenation where line breaks were removed (missing spaces) but no structural splits or missing/extra rows.",
+      "errors": [
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Close-up shows two visual lines for item 6: \"Transaction fee for ATMs\" on first line and \"Cash withdrawal made through the HSBC Group’s ATM network using HSBC Premier ATM Card/Junior Pack Cash Card/HSBC Premier credit card\" on the second line.",
+          "extracted_observation": "Extracted cell combined them as one string and dropped the space between lines: \"Transaction fee for ATMsCash withdrawal made through the HSBC Group’s ATM network usingHSBC Premier ATM Card/Junior Pack Cash Card/HSBC Premier credit card\" (missing space after 'ATMs').",
+          "impact": "Low — meaning is clear and page reference (38) is correct, but exact spacing/line-break fidelity lost; minor OCR/formatting issue."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Under 7.1 the source shows separate visual lines: \"General services - all accounts\" followed by \"Cashier’s order\" (on its own line).",
+          "extracted_observation": "Extracted merged these without a separator producing \"General services - all accountsCashier’s order\" (missing space/line-break).",
+          "impact": "Low — items and their association are correct, but line-break boundaries were not preserved exactly."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "Each numbered item (6., 7.1., 7.2.) is a single logical record in the image. Item 6 shows two visual lines but they are part of the same record; 7.1 lists multiple sub-items (each on its own visual line) but all belong to the single 7.1 record; 7.2 is a single-line record.",
+        "extracted_observation": "Parsed rows preserve the original logical grouping: parsed_row_id 1 = item 6 (all description lines contained in one cell), parsed_row_id 2 = item 7.1 (all sub-items in one cell), parsed_row_id 3 = item 7.2 (single cell).",
+        "reason": "No source record was split across multiple parsed rows and each parsed row contains the corresponding values (including page numbers), so logical relationships are preserved.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              1
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '6.' in the image is a single record comprising the header line 'Transaction fee for ATMs' and the explanatory second line about cash withdrawal and card types.",
+            "extracted_observation": "Parsed row_id 1 contains '6.' and a single description cell with both lines concatenated, and the page value '38'.",
+            "reason": "All description lines for item 6 are kept in one parsed row and associated with the correct page number."
+          },
+          {
+            "parsed_row_ids": [
+              2
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '7.1.' in the image is a single record labeled 'General services - all accounts' with multiple sub-lines (Cashier’s order; Coins changing/...; Coins paid-in; etc.).",
+            "extracted_observation": "Parsed row_id 2 contains '7.1.' and one description cell with all sub-lines concatenated, and the page value '38'.",
+            "reason": "All sub-items are contained within one parsed row and correctly mapped to the item and page number."
+          },
+          {
+            "parsed_row_ids": [
+              3
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Item '7.2.' in the image is a single-line record 'General services - overseas services' with page '39'.",
+            "extracted_observation": "Parsed row_id 3 contains '7.2.' with that description and page '39'.",
+            "reason": "Record preserved exactly as a single parsed row."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.95,
+        "overall_score": 0.95
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": true,
+        "blocked_by": [],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p006_b0003",
+    "page": 6,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_5_table_body_4.jpg",
+    "page_image": "output/parsing/pages/page_006.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.69,
+      "overall_score": 0.69,
+      "rationale": "Table body is mostly correctly mapped: header columns, items and most fee values match the image. Extraction has a few textual/formatting errors (typo and concatenated lines) and it did not capture the footnote definitions visible at the bottom of the page, which affects overall reliability for QA.",
+      "errors": [
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Under 'Issue/repurchase a cashier's order' the page text reads '(This charge will be waived if the repurchase of cashier's order follows the cheque clearing process)'.",
+          "extracted_observation": "Parsed text contains '(This charge will be waved if the repurchase of cashier's order follows the cheque clearing process)' (the word 'waved' instead of 'waived').",
+          "impact": "Minor — small OCR/text error that does not change the numeric fee but alters wording; can mislead automated text searches or exact-match QA checks."
+        },
+        {
+          "kind": "text|mapping",
+          "severity": "minor",
+          "source_observation": "The row label for coin charges is shown as two visual lines: 'Coins changing/withdrawal/exchange to notes' and a separate subline 'Each bag of coins'.",
+          "extracted_observation": "Parsed description concatenates these into 'Coins changing/withdrawal/exchange to notesEach bag of coins' (missing line break/space).",
+          "impact": "Minor — formatting/linebreak loss in the description; does not change numeric fee values but affects readability and exact text matching."
+        },
+        {
+          "kind": "footnote",
+          "severity": "major",
+          "source_observation": "At the foot of the page there are numbered footnote definitions (1, 2, 3) explaining e.g. paper-statement exemptions and safe-deposit-box autopay requirements (visible in the lower page margin).",
+          "extracted_observation": "The parsed table includes footnote markers (1, 2, 3) inline but the provided extraction metadata does not include the footnote definitions or clearly attach them to the table (input 'footnotes' is empty).",
+          "impact": "Major for overall QA — the footnote definitions contain qualification text that can change applicability of fees (exemptions, conditions). Without the footnotes attached, users may miss critical conditions affecting fees."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "Visually, items and their bullets appear as grouped rows: e.g. the 'Cashier's order' heading with its bulleted subitems (Issue/repurchase; Loss; Additional fee) form a single visual group but each subitem is a distinct logical entry with its own fee value.",
+        "extracted_observation": "Parsed rows preserve the group and subitems as separate rows (parsed_row_ids 3–6 correspond to the 'Cashier's order' heading and its three bullets), and the fees are attached to the matching subitem rows.",
+        "reason": "The parser retained the original grouping (heading + sub-bullets) and attached the fee values to the corresponding subitem rows rather than splitting a single logical record across multiple parsed rows with the fee separated from its description.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "The printed page shows 'Cashier's order' as a heading and three indented bullet items under it (Issue/repurchase; Loss; Additional fee), visually belonging to that heading.",
+            "extracted_observation": "Parsed rows 3 (heading) and 4–6 (each bullet) mirror the same grouping: heading row plus three separate rows with their own fee cells.",
+            "reason": "Each sub-item (logical record) remains a separate parsed row and its charge value is present on the same parsed row; there is no instance where a single source record is split across multiple parsed rows with the value detached."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.85,
+        "overall_score": 0.75
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "split_source_record:0"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p007_b0003",
+    "page": 7,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_6_table_body_3.jpg",
+    "page_image": "output/parsing/pages/page_007.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.6,
+      "overall_score": 0.5,
+      "rationale": "Most textual items and row structure were extracted, but several charge values have been assigned with incorrect column span/mapping (merging values across multiple account columns), and a page footnote is missing from the provided metadata — these mapping and footnote omissions are material for QA of which account a charge applies to.",
+      "errors": [
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "In the 'Special clearing arrangement (mark good)' section the printed line '• To issue a special clearing memo to general customers for delivery to the cheque’s/ draft’s issuing bank' shows the amount 'HK$60 plus other bank charges' aligned under two middle charge columns (visually under the central columns of the Charge area).",
+          "extracted_observation": "Parsed row_id 4 assigns 'HK$60 plus other bank charges' as two large colspan cells: one spanning columns 1-2 and another spanning columns 3-5 (r4_c1 colspan=2; r4_c2 colspan=3). This conflates and over-broadly spans columns, making it unclear which specific account types the HK$60 applies to.",
+          "impact": "Major: ambiguous/incorrect column mapping may misattribute the fee to the wrong account types, affecting factual validation of which customers are charged."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "The row '• Direct delivery of a cheque, draft, etc to the drawee bank for clearing' prints 'Minimum HK$200 plus other bank charges' visually under the middle columns (not across all account columns).",
+          "extracted_observation": "Parsed row_id 5 assigns 'Minimum HK$200 plus other bank charges' as two wide colspan cells covering columns 1-2 and 3-5 (r5_c1 colspan=2; r5_c2 colspan=3), again merging cells across multiple account columns.",
+          "impact": "Major: same as above — the fee attribution to specific account categories is unclear and could lead to incorrect conclusions about who is charged."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Row 'Local and overseas courier service' on the page shows 'HK$100' placed under particular charge column(s) (visually appears under specific middle columns).",
+          "extracted_observation": "Parsed row_id 20 records 'HK$100' as two broad colspan cells (r20_c1 colspan=2 and r20_c2 colspan=3), again merging across columns instead of mapping the value to the correct single account column(s).",
+          "impact": "Major: incorrect cell spanning misrepresents which customer categories incur the courier charge."
+        },
+        {
+          "kind": "footnote",
+          "severity": "major",
+          "source_observation": "The full PDF page bottom shows three numbered footnotes (1, 2 and 3) with explanatory text visible across the bottom of the page.",
+          "extracted_observation": "The provided parsed footnotes metadata (as supplied with the task) contains only two footnote entries; the third footnote text present on the page (the short note about senior citizens / waiver) is missing from the supplied metadata.",
+          "impact": "Major: missing footnote can remove important applicability/exception information (e.g., waived fees for certain customer groups), affecting overall interpretation of several table items that reference footnotes."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "Table uses section headings and bulleted items; each logical service line (including multi-line visual wraps and bullets) appears as a single logical record on the source (e.g., the two bullet lines under 'Special clearing arrangement' are visually distinct items and the long 'Personal data access request' text is a single row).",
+        "extracted_observation": "Parsed rows keep the bullets and long descriptions as single rows (e.g., parsed_row_id 4 = special clearing memo, parsed_row_id 5 = direct delivery; parsed_row_id 14 = Personal data access request). No source record is split across multiple parsed rows.",
+        "reason": "Although several numeric values are incorrectly spanned across multiple columns (mapping errors), the parser did not split single logical service records into multiple parsed rows; therefore logical record integrity is preserved.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              4,
+              5
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Two separate bullet items are shown under 'Special clearing arrangement' on the page: (1) issue special clearing memo; (2) direct delivery to drawee bank. Each is a separate logical service line.",
+            "extracted_observation": "Parsed as row_id 4 and row_id 5 respectively, each with its own description cell and corresponding charge cells.",
+            "reason": "Each bullet is preserved as one parsed row and not split across multiple rows; their textual association to values exists in the parse (although column mapping of values is problematic)."
+          },
+          {
+            "parsed_row_ids": [
+              14
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "The long description 'Personal data access request (including application for copy of voice call record and 'Chat with us' / 'HSBC HK RM CHAT' Transcript)' appears visually as one table row.",
+            "extracted_observation": "Parsed as a single row (row_id 14) containing the full description and associated charge texts.",
+            "reason": "The long multi-line description was kept in a single parsed row, preserving the logical relationship between description and its values."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.6,
+        "overall_score": 0.5
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "split_source_record:0"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p008_b0002",
+    "page": 8,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_7_table_body_2.jpg",
+    "page_image": "output/parsing/pages/page_008.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.85,
+      "overall_score": 0.78,
+      "rationale": "Table content is largely correct and mapping of rows/cells is preserved. Extraction has several textual artifacts (extraneous $ markers, missing spaces when lines were concatenated) and the page footnote text is not attached to the table output (only the superscript marker was kept). These issues are minor-to-moderate for body values but the missing footnote reduces confidence for overall use.",
+      "errors": [
+        {
+          "kind": "addition",
+          "severity": "minor",
+          "source_observation": "The table heading in the image shows the text 'Unauthorised overdraft' with a superscript '1' (no dollar signs).",
+          "extracted_observation": "Parsed text shows '$Unauthorised overdraft^1$' (extraneous leading/trailing dollar signs).",
+          "impact": "Cosmetic; may interfere with exact-text matching and downstream processing that expects clean text."
+        },
+        {
+          "kind": "text|value",
+          "severity": "minor",
+          "source_observation": "Rate and handling-charge lines are shown in the source as separate words/lines, e.g. 'HSBC Best Lending Rate + 8% per annum' on one line and 'plus HK$100 handling charge' on the next.",
+          "extracted_observation": "Parsed cells concatenate these without a space in places, e.g. 'HSBC Best Lending Rate + 8% per annumplus HK$100 handling charge'.",
+          "impact": "Textual formatting error that can affect readability and precise string matching but numeric values and semantic content remain present."
+        },
+        {
+          "kind": "footnote",
+          "severity": "major",
+          "source_observation": "Footnote text is visible at bottom-left of the page describing how an unauthorised overdraft is treated (long explanatory paragraph tied to superscript '1').",
+          "extracted_observation": "The parsed table includes the superscript marker '^1' in the 'Unauthorised overdraft' label but the footnote body text is not incorporated or linked to the table content in the parsed_table_content.",
+          "impact": "Important contextual/legal information about the unauthorised overdraft is missing from the table extraction. This reduces overall reliability for decisions that require the footnote (major impact)."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "Rows that appear as multi-line cells in the source (for example the various account-specific overdraft entries where the rate is on one line and 'plus HK$... handling charge' on the next) are visually single logical records with their value adjacent in the right column.",
+        "extracted_observation": "Parsed rows keep each logical record in a single row (e.g. parsed_row_id 4 '• For HSBC Premier/HSBC Jade' has its full charge text in the paired cell). No original single record was split across multiple parsed rows.",
+        "reason": "The parser preserved the association between each item description and its charge; multi-line visual wraps were captured within single extracted cells rather than split into separate rows.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              4
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Source shows a single logical record: '• For HSBC Premier/HSBC Jade' with the charge shown next to it (rate line and a 'plus HK$100 handling charge' continuation on the next visual line).",
+            "extracted_observation": "Parsed row 4 contains the full description and the full charge text in the paired cell: 'HSBC Best Lending Rate + 8% per annumplus HK$100 handling charge'.",
+            "reason": "Although the source splits the charge across two visual lines, the parser kept the data as a single record with the paired charge cell (no split into multiple table rows)."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.85,
+        "overall_score": 0.78
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": true,
+        "blocked_by": [],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p009_b0003",
+    "page": 9,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_8_table_body_4.jpg",
+    "page_image": "output/parsing/pages/page_009.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.4,
+      "overall_score": 0.35,
+      "rationale": "Significant OCR/header corruption and at least two places where a single source record (long description lines) was split into multiple parsed rows. Column headers are fragmented and garbled, causing potential mis-mapping of values to columns. Footnotes present on the page were not captured. These errors materially reduce trustworthiness for factual QA.",
+      "errors": [
+        {
+          "kind": "header",
+          "severity": "major",
+          "source_observation": "Top header row shows clean column headings: 'Item' and a multi-column heading 'Hong Kong dollar' (with subcolumns 'Current', 'Savings', 'Cash Card'), 'Renminbi' (subcolumns 'Current', 'Savings'), 'US dollar' (subcolumns 'Current', 'Savings'), 'Other foreign currencies' (subcolumns 'Current', 'Savings') and 'Wayfoong Passbook Gold' (rightmost).",
+          "extracted_observation": "Parsed header text is fragmented and corrupted (examples: 'H Current', 'ong Kong dol Savings', 'lar Cash Card', 'Renm Current', 'inbi Savings', 'US d Current', 'ollar Savings', 'Other forei Current', 'gn currencies Savings', 'Wayfoong PasGsoblodok').",
+          "impact": "Major. Fragmented/garbled headers break reliable mapping of numeric/text values to the correct currency/subcolumn."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "In the source the 'Paper Cheque (each or a series of stop/cancel stop payment)' row shows amounts under the appropriate subcolumns aligned beneath the clear header structure (e.g. HK$150 under Hong Kong dollar Current, entries under Renminbi Current, etc.).",
+          "extracted_observation": "Because header labels are broken and columns are mis-identified, it is unclear whether parsed numeric values (e.g. the multiple 'HK$150' entries in parsed row 5) are assigned to the correct currency/subcolumn.",
+          "impact": "Major. Even where cell text matches visually, corrupted headers mean consumers cannot reliably determine which currency column each value belongs to."
+        },
+        {
+          "kind": "text",
+          "severity": "major",
+          "source_observation": "The cell text in the source for the Cheque-handling/fund-transfer row reads clearly: 'Fund transfer from RMB Savings Account to RMB Current Account, either by the Bank or by customers'.",
+          "extracted_observation": "Parsed text for that cell is heavily garbled: 'F Buanndk o trra bnysf ceurs frtoomme RrMs B Savings Account to RMB Current Account, either by the'.",
+          "impact": "Major. Garbled OCR in descriptive text can change or obscure the meaning of instructions/conditions."
+        },
+        {
+          "kind": "mapping|structural",
+          "severity": "major",
+          "source_observation": "Under 'Stop payment order' the explanatory sentence appears as a single logical paragraph: 'To stop payment order, or to cancel each stop payment order, issued by the account holder' (visually one block under the Stop payment order heading).",
+          "extracted_observation": "That paragraph has been split into two separate parsed rows: parsed_row_id 3 ('To stop payment order, or to cancel each stop payment order, issued by the') and parsed_row_id 4 ('account holder'), each as independent rows with empty numeric cells.",
+          "impact": "Major. Splitting one logical record into multiple parsed rows breaks the logical association between description and its row, which can lead to misinterpretation and is a structural mapping error."
+        },
+        {
+          "kind": "mapping|structural",
+          "severity": "major",
+          "source_observation": "The table contains a single heading/line: 'Cheque handling fee for insufficient fund (for cheque settlement and payment of cheque handling fee)5' with its explanatory/following line 'Fund transfer from RMB Savings Account...' in one logical block (visually).",
+          "extracted_observation": "The long heading is split across parsed_row_id 16 ('Cheque<sup>1</sup> handling fee for insufficient fund (for cheque settlement and') and parsed_row_id 17 ('payment of cheque handling fee)<sup>5</sup>') as two separate rows before the fund-transfer sentence. The split leaves empty numeric cells on both fragments.",
+          "impact": "Major. This is a structural split of one logical item across multiple parsed rows and makes mapping ambiguous."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Rightmost column header reads 'Wayfoong Passbook Gold'.",
+          "extracted_observation": "Parsed as 'Wayfoong PasGsoblodok' (garbled).",
+          "impact": "Minor-to-major depending on use. Wrong header spelling reduces clarity and may hinder automated matching to known column names."
+        },
+        {
+          "kind": "omission",
+          "severity": "major",
+          "source_observation": "The page includes numbered footnotes (1–6) and explanatory footnote text at the bottom of the page associated with superscripts shown in the table (visible in the full-page image).",
+          "extracted_observation": "No footnote text was captured in the provided parsed metadata (footnotes array empty). Superscripts appear inline in some parsed cell strings but the footnote contents are absent.",
+          "impact": "Major. Missing footnote content can omit critical conditions/exceptions that affect interpretation of fees and limits."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "FAIL",
+        "source_observation": "Multiple multi-line descriptive items in the leftmost column are formatted visually as single logical records (wrapped lines under headings). Specifically: the explanatory sentence for 'Stop payment order' is one paragraph, and the long 'Cheque handling fee...' heading is one logical item spanning multiple visual lines. Footnote-marked items and the 'Fund transfer from RMB Savings Account...' appear as single logical records on the source page.",
+        "extracted_observation": "Parsed rows split these single logical records into multiple independent rows: parsed_row_ids [3,4] (Stop payment explanatory sentence), parsed_row_ids [16,17] (Cheque handling fee heading fragments). parsed_row_ids [18,19] correspond to the fund-transfer line and the subsequent 'Account closure' row respectively and are preserved as separate logical records.",
+        "reason": "Because at least two single logical source records were split across multiple parsed rows (rows [3,4] and [16,17]), the parser failed the logical row integrity check. Any split of one source record into multiple parsed rows (with values on the first fragment and empty values on continuations, or vice versa) is a structural mapping error.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              3,
+              4
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "The explanatory sentence under 'Stop payment order' appears visually as a single paragraph (one logical record) under that heading.",
+            "extracted_observation": "Parsed as two separate rows: r3 ('To stop payment order, or to cancel each stop payment order, issued by the') and r4 ('account holder'), each treated as its own row with empty numeric cells.",
+            "reason": "A single logical record was split into multiple parsed rows, breaking the relationship between description and its row."
+          },
+          {
+            "parsed_row_ids": [
+              16,
+              17
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "The long header 'Cheque handling fee for insufficient fund (for cheque settlement and payment of cheque handling fee)5' is presented as one logical entry (wrapped across lines) in the source table.",
+            "extracted_observation": "Parsed into two rows: r16 ('Cheque<sup>1</sup> handling fee for insufficient fund (for cheque settlement and') and r17 ('payment of cheque handling fee)<sup>5</sup>'), again with empty numeric cells.",
+            "reason": "A single logical heading was split into multiple parsed rows, creating a structural mapping error."
+          },
+          {
+            "parsed_row_ids": [
+              18,
+              19
+            ],
+            "status": "PASS",
+            "source_single_logical_record": false,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "The line 'Fund transfer from RMB Savings Account to RMB Current Account, either by the Bank or by customers' appears as a single logical record (one line) in the source; 'Account closure' is a distinct next section.",
+            "extracted_observation": "Parsed row 18 contains the (garbled) fund-transfer line; parsed row 19 is 'Account closure' as a separate row. They are separate logical records and were parsed as separate rows.",
+            "reason": "Although row 18's text is OCR-garbled, the parser did not split one logical record across multiple rows in this case; records remain distinct."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.4,
+        "overall_score": 0.35
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "logical_row_integrity",
+          "group:0",
+          "split_source_record:0",
+          "group:1",
+          "split_source_record:1"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p010_b0002",
+    "page": 10,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_9_table_body_3.jpg",
+    "page_image": "output/parsing/pages/page_010.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.55,
+      "overall_score": 0.55,
+      "rationale": "Table text is mostly recognized but there are material mapping and OCR errors: numeric amounts are mis-OCR'd (e.g. 'HK$302,9' instead of 'HK$30' with superscripts) and values have been assigned with incorrect colspans so charges appear under the wrong product columns. Row/continuation grouping is preserved (bullets remain attached) but column-value mapping errors make column-level facts unreliable.",
+      "errors": [
+        {
+          "kind": "value",
+          "severity": "major",
+          "source_observation": "The image shows 'HK$30' with superscript notes (appearing as HK$30²,⁹) under the 'Personal Integrated Account' column (2nd data column) and also under the 'HSBC Premier' column (4th data column) for the '• Via paper form' row.",
+          "extracted_observation": "Parsed content shows 'HK$302,9' (comma inserted) and places it with a colspan of columns 1–2 and another 'HK$302,9' with colspan columns 3–5, effectively merging and mis-positioning the amounts across multiple product columns.",
+          "impact": "Major: column-specific charges are incorrect; any QA or automated use that relies on matching a charge to a specific product column will be unsafe."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "In the image the 'Waived' label for '• Via HSBC Mobile Banking' is shown only under the 'Personal Integrated Account' and 'HSBC Premier' columns (2nd and 4th data columns).",
+          "extracted_observation": "Parser reported 'Waived' with colspan 1–2 and another 'Waived' with colspan 3–5, i.e., it grouped columns differently so 'Waived' is shown spanning wrong column ranges.",
+          "impact": "Major: the mapping of which account types have 'Waived' status is incorrect, so per-account queries will be unreliable."
+        },
+        {
+          "kind": "value",
+          "severity": "major",
+          "source_observation": "The image shows 'HK$150' (with footnote marker 3) under the same two data columns (Personal Integrated Account and HSBC Premier) for 'Each autoPay instruction returned as a result of insufficient funds3'.",
+          "extracted_observation": "Parser captured 'HK$150' but again placed it with colspans 1–2 and 3–5 (merging across multiple columns) which does not match the visual column alignment in the source.",
+          "impact": "Major: amount values are present but attached to incorrect columns; financial checks per account tier would be incorrect."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Amounts in the image include superscripted footnote markers (e.g. '30' with superscripts '2,9').",
+          "extracted_observation": "Superscripts were flattened into the adjacent text and mis-formatted (e.g. 'HK$302,9'); some footnote markers are concatenated into the numeric text.",
+          "impact": "Minor-to-major depending on need: footnote associations may be unclear; numeric OCR errors can change the parsed numeric string and hinder automated numeric parsing."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "The table shows a header row 'To set up or amend each autoPay instruction' followed by bullet sub-rows ('• Via paper form', '• Via HSBC Mobile Banking') and a separate row for 'Each autoPay instruction returned as a result of insufficient funds3'. Each visual bullet line has its own charge value in the same horizontal band.",
+        "extracted_observation": "Parsed rows 3–6 correspond to the header and the three subsequent bullet/charge rows; each parsed row preserves the association between the descriptive text and a value cell (i.e., the parser did not split one logical item into multiple parsed rows with values separated).",
+        "reason": "Parser preserved row grouping (no source record was split across multiple parsed rows leaving values orphaned). The primary issues are column mapping and OCR of numeric/superscript text, not row splitting.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              3
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Main descriptor row 'To set up or amend each autoPay instruction¹' appears as a single header line in the source with no associated numeric charge in that row.",
+            "extracted_observation": "Parsed row 3 contains the header text and empty value cells for the data columns.",
+            "reason": "Header row is preserved as a distinct row with no lost/redistributed values."
+          },
+          {
+            "parsed_row_ids": [
+              4
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Bullet '• Via paper form' in the image is a single logical line with a charge appearing under specific product columns.",
+            "extracted_observation": "Parsed row 4 contains the '• Via paper form' description and numeric text, so the descriptive line and a value are kept together (though the column span assignment is incorrect).",
+            "reason": "The logical association of description-to-value is preserved (no split across rows), but the value was assigned to incorrect column spans (mapping error, not a row-split)."
+          },
+          {
+            "parsed_row_ids": [
+              5
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Bullet '• Via HSBC Mobile Banking' is shown as a single visual line with 'Waived' in specific product columns.",
+            "extracted_observation": "Parsed row 5 contains the bullet text and 'Waived' values (kept together as a row).",
+            "reason": "No splitting of single source record across multiple parsed rows; mapping of which columns are 'Waived' is incorrect but relationship is preserved."
+          },
+          {
+            "parsed_row_ids": [
+              6
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Row 'Each autoPay instruction returned as a result of insufficient funds³' appears as one line with HK$150 in certain columns.",
+            "extracted_observation": "Parsed row 6 contains that descriptive text and value(s) together (although again colspans are incorrect).",
+            "reason": "Description and value remain in the same parsed row; no structural split occurred."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.55,
+        "overall_score": 0.55
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": true,
+        "blocked_by": [],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p010_b0003",
+    "page": 10,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_9_table_body_4.jpg",
+    "page_image": "output/parsing/pages/page_010.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.25,
+      "overall_score": 0.2,
+      "rationale": "Multiple material extraction problems: column headers were collapsed/merged so charge columns are mis-mapped, several source rows were split into separate parsed rows (breaking logical record integrity), significant OCR garbling of cell text, and values/footnote markers misplaced or missing. These errors make the parsed table unsafe for reliable factual QA without manual checking.",
+      "errors": [
+        {
+          "kind": "header",
+          "severity": "major",
+          "source_observation": "Page image shows a wide header with columns: Item (left) and five separate charge columns labelled Personal Customer, Personal Integrated Account, HSBC One, HSBC Premier, HSBC Jade (visible in the full-page image).",
+          "extracted_observation": "Parsed header collapsed into 3 columns: 'Item Telegraphic transfer4' (col0), a combined 'Personal Customer Personal Integrated Account' (col1), and a combined 'Charge HSBC One HSBC Premier HSBC Jade' (col2).",
+          "impact": "Column collapse/mapping error will mis-assign fees/values to the wrong account types across the entire table."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Source table has five distinct charge columns (Personal Customer, Personal Integrated Account, HSBC One, HSBC Premier, HSBC Jade) with values placed under specific columns (visible across rows).",
+          "extracted_observation": "Many rows in the parse contain only two value cells (e.g. rows with 'Waived' appear only twice) or otherwise fewer columns than the source, indicating values were not mapped into the correct number of columns.",
+          "impact": "Amounts like 'Waived' and 'HK$150' are associated with the wrong column positions in the extracted table, making fee lookups unreliable."
+        },
+        {
+          "kind": "structural|omission",
+          "severity": "critical",
+          "source_observation": "Lines that are visually continuations/indented in the source belong to the same logical item. Example: 'Purchase of clean bills (demand draft/ clean cheque) drawn on overseas banks' followed by an indented line 'credit to an HSBC account6,7' (both appear as one logical item in the image).",
+          "extracted_observation": "Parsed rows 7 and 8 treat these as two separate rows (parsed_row_ids 7 and 8), with the continuation row having empty value cells.",
+          "impact": "A single source record was split into multiple parsed rows and the fee/value association is broken — this is a structural mapping error that prevents correct interpretation of which fee applies to that service."
+        },
+        {
+          "kind": "structural|omission",
+          "severity": "critical",
+          "source_observation": "Another visual continuation: 'Payment of clean bills (demand draft/ clean cheque) drawn on overseas banks' with an indented continuation '• Each demand draft/cheque7' (both are one logical record in the image).",
+          "extracted_observation": "Parsed rows 10 and 11 split these lines into separate rows (parsed_row_ids 10 and 11), leaving continuation rows with empty value cells.",
+          "impact": "Same structural split error: the fee (Waived) should be associated with the full logical item but is not reliably attached in the parsed output."
+        },
+        {
+          "kind": "text",
+          "severity": "major",
+          "source_observation": "Source text (clear on image) reads: '• Proceeds credited to an account with HSBC of the same currency or with exchange rate quoted from the local drawee bank over the telephone.'",
+          "extracted_observation": "Parsed text for that line (parsed row 6) is garbled: '•P quroocteeedd fsro cmred thiteed loc toal a dnra awcceoeu bnatn wkit ohv HerS tBhCe t oefle thpeho snaeme currency or with exchange rate'.",
+          "impact": "Severe OCR corruption of the descriptive cell makes the service description unreadable and unusable for automation or QA."
+        },
+        {
+          "kind": "footnote",
+          "severity": "minor",
+          "source_observation": "Source shows superscript footnote markers (e.g. 6,7) attached to some items (visible in both zoomed and full-page images).",
+          "extracted_observation": "Some superscripts are present in parsed text (e.g. '<sup>6,7</sup>') but overall column/row collapsing and splits cause unclear attachment of these footnotes to the correct logical items.",
+          "impact": "Footnote references may be mis-associated with the wrong service rows; less severe than structural splits but affects interpretation of exceptions/notes."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "FAIL",
+        "source_observation": "The source shows multiple items where a main line is followed by a visually indented continuation (same logical item). Examples: 'Purchase of clean bills (...)' then 'credit to an HSBC account6,7'; 'Payment of clean bills (...)' then '• Each demand draft/cheque7'. These continuations are visually linked and contain the fee/value for the main item.",
+        "extracted_observation": "Parsing split those continuations into separate parsed rows (parsed_row_ids [7,8] and [10,11]) where the continuation rows have empty value cells. Header collapse also removed distinct charge columns, further breaking relationships.",
+        "reason": "At least two source logical records were split across multiple parsed rows and the parser did not preserve value attachment, so logical record integrity fails.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              7,
+              8
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "The image shows 'Purchase of clean bills (demand draft/ clean cheque) drawn on overseas banks' with the next indented line 'credit to an HSBC account6,7' as part of the same item (same gray grouping and proximity).",
+            "extracted_observation": "Parsed rows 7 and 8 separate these into two rows: row 7 = main heading, row 8 = 'credit to an HSBC account<sup>6,7</sup>' with empty value cells (no preserved association).",
+            "reason": "Parser split one logical source record into two parsed rows and failed to attach the fee/value to the continuation row."
+          },
+          {
+            "parsed_row_ids": [
+              10,
+              11
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "The image shows 'Payment of clean bills (demand draft/ clean cheque) drawn on overseas banks' and under it the indented bullet '• Each demand draft/cheque7' as part of the same logical item.",
+            "extracted_observation": "Parsed rows 10 and 11 split these into separate rows: row 10 = main line, row 11 = 'sent for collection' / continuation but with empty value cells in parse.",
+            "reason": "Continuation line was parsed as a distinct row and lost its explicit fee/value attachment."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.25,
+        "overall_score": 0.2
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "logical_row_integrity",
+          "group:0",
+          "split_source_record:0",
+          "group:1",
+          "split_source_record:1"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p011_b0002",
+    "page": 11,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_10_table_body_3.jpg",
+    "page_image": "output/parsing/pages/page_011.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.6,
+      "overall_score": 0.6,
+      "rationale": "Table content largely captured (headers, bullet items, most charges and footnote text appear) but there are mapping errors where numeric values are assigned across the wrong left-hand account column(s) (parser merged/expanded the first numeric cell across two account columns). Also a minor footnote-marker text mismatch in the row header (a symbol is missing/reordered). These errors affect which account a charge applies to, so factual QA is materially impacted.",
+      "errors": [
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "In the source '• Via HSBC branches (telegraphic transfer)' row the visible numeric values across the charge columns read: HK$240 (appearing under the first numeric account column to the right of the Item column), HK$220, HK$200, HK$120 (four distinct numeric cells aligned under the account columns). The left-most account column next to the Item column appears blank for this row in the image.",
+          "extracted_observation": "Parsed row_id 8 contains 'HK$240' recorded with column_start=1 and column_end=2 (colspan 2), i.e. the parser assigned HK$240 to both 'Personal Customer' and 'Personal Integrated Account' columns rather than to a single column.",
+          "impact": "Major: which account is charged HK$240 is ambiguous/incorrect in the parsed output, so any downstream QA or billing logic could attribute the fee to the wrong account type."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "In the source 'Each demand draft repurchased' row the printed numeric values show three separate numbers aligned to account columns (one value per account region): HK$150 (under one specific left-hand account column), HK$125, HK$100.",
+          "extracted_observation": "Parsed row_id 12 records 'HK$150' with column_start=1 and column_end=2 (colspan 2), i.e. spanning two left-hand columns rather than occupying a single account column.",
+          "impact": "Major: the parser's colspan assignment again assigns a fee to multiple account columns, misrepresenting which customer tier is charged HK$150."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "The source header line reads 'Global payments debited from an account with HSBC ±,*' (special footnote symbols appear next to HSBC).",
+          "extracted_observation": "Parsed row_id 2 contains 'Global payments debited from an account with HSBC *,*' — the '±' symbol is missing/misplaced in the parsed text.",
+          "impact": "Minor: footnote marker/text mismatch could lead to missing linkage to the corresponding footnote language, but primary numeric values remain present."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "The table uses a primary row 'Each transfer' with several bullet/sub-items beneath it (• Via HSBC Internet Banking/..., - Renminbi telegraphic transfer..., - Other telegraphic transfers, - All others). Each bullet is visually a separate line with its own charge in the grid. There are no obvious cases where one logical record's value is split across multiple parsed rows (no value appears on a row fragment with continuations lacking its value).",
+        "extracted_observation": "Parsed rows 4-7 correspond to the bullet and its sub-items and each has its own value cell where applicable; parsed rows for 'Via HSBC branches' (row 8) and 'Each demand draft repurchased' (row 12) are single parsed rows with single associated value(s).",
+        "reason": "Although there are column-mapping errors (values assigned to incorrect column spans), the parser did not split single logical source records into multiple parsed rows without preserving their association (no structural row-splitting detected). Therefore logical row integrity passes.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "The Internet/Mobile Banking bullet and its three sub-lines are visually grouped under 'Each transfer' as separate sub-items each with its own charge placement.",
+            "extracted_observation": "Parsed rows 4-7 capture each bullet/sub-item as individual rows with their corresponding charge cells (Waived/Waived/HK$50/Waived), preserving the per-subitem association.",
+            "reason": "Parser preserved each sub-item as a distinct row and attached the visible charge for each; no split/continuation errors for these lines."
+          },
+          {
+            "parsed_row_ids": [
+              8
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "The 'Via HSBC branches (telegraphic transfer)' line is one logical source row with multiple separate numeric charges aligned to account columns.",
+            "extracted_observation": "Parsed row 8 is a single parsed row capturing the row's numeric charges, but the parser used a colspan for HK$240 covering two left-most account columns.",
+            "reason": "Although the numeric was assigned to the wrong colspan (mapping error), the parser did not split the logical row across multiple parsed rows; the source relationship (one source row → one parsed row) is preserved."
+          },
+          {
+            "parsed_row_ids": [
+              12
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "The 'Each demand draft repurchased' line is one logical row with three separate numeric values aligned to different account columns.",
+            "extracted_observation": "Parsed row 12 is a single parsed row with the three numeric values captured, but the parser placed HK$150 spanning two columns (colspan 2) instead of a single column.",
+            "reason": "The row was not split; the mapping error is a mis-assignment of colspan, not a row-splitting structural error."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.6,
+        "overall_score": 0.6
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "split_source_record:0"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p011_b0003",
+    "page": 11,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_10_table_body_11.jpg",
+    "page_image": "output/parsing/pages/page_011.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.55,
+      "overall_score": 0.55,
+      "rationale": "Table and footnote were detected and most text captured, but key value-to-column mappings in the 'Each Transfer' row are incorrect (N/A and Waived placed under wrong columns/with wrong colspan). Header formatting noise is minor.",
+      "errors": [
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "In the source image the 'Each Transfer' row shows 'N/A' only under the 'Personal Integrated Account' column, 'Waived' under 'HSBC One' and 'Waived' under 'HSBC Jade' (the 'HSBC Premier' column appears blank).",
+          "extracted_observation": "Parsed row_id 4 assigns 'N/A' as a colspan over both 'Personal Customer' and 'Personal Integrated Account' (r4_c1 spans columns 1-2). It assigns 'Waived' to 'HSBC One' (r4_c2) and assigns a colspan 'Waived' over both 'HSBC Premier' and 'HSBC Jade' (r4_c3 spans columns 4-5).",
+          "impact": "Major — values are attributed to the wrong account types (could cause incorrect fee lookups or automated decisions)."
+        },
+        {
+          "kind": "header",
+          "severity": "minor",
+          "source_observation": "The source heading reads 'Global Transfers' with a superscript footnote marker '1'.",
+          "extracted_observation": "Parsed the cell text as 'Global  $Transfers^1$' (extraneous dollar signs and extra spacing).",
+          "impact": "Minor — cosmetic/formatting noise but meaning preserved; low impact on factual QA."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "Each visual table row (e.g., 'Global Transfers¹' row and the 'Each Transfer' row) appears as a single logical record in the image; no source row is visually split across multiple lines.",
+        "extracted_observation": "Parsed_rows preserve one row per visible source row (e.g., parsed row_id 3 = 'Global Transfers^1', parsed row_id 4 = 'Each Transfer').",
+        "reason": "The parser did not split a single source record across multiple extracted rows; however it misassigned cell spans/values to incorrect columns.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              3
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Row labeled 'Global Transfers¹' is a single header/label row spanning the left item column in the source image.",
+            "extracted_observation": "parsed row_id 3 contains the single header cell 'Global  $Transfers^1$' (r3_c0) mapped to the item column.",
+            "reason": "Header row kept as one logical record and mapped to one extracted row."
+          },
+          {
+            "parsed_row_ids": [
+              4
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "The 'Each Transfer' source row is a single logical row with distinct cells under each product column (Personal Customer; Personal Integrated Account; HSBC One; HSBC Premier; HSBC Jade).",
+            "extracted_observation": "parsed row_id 4 corresponds to that single source row ('Each Transfer') and contains values, but cell spans/assignments are incorrect (r4_c1 spans cols 1-2 with 'N/A'; r4_c2 'Waived' at HSBC One; r4_c3 spans cols 4-5 with 'Waived').",
+            "reason": "The parser did not split the source row into multiple rows (so logical integrity is preserved), but it merged/assigned values across adjacent columns incorrectly."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.55,
+        "overall_score": 0.55
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": true,
+        "blocked_by": [],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p012_b0002",
+    "page": 12,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_11_table_body_2.jpg",
+    "page_image": "output/parsing/pages/page_012.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.55,
+      "overall_score": 0.55,
+      "rationale": "Table structure and most cell texts were captured, but several column-value mapping errors and repeated misrecognition of the footnote symbol (appearing as \"$\" in extracted text instead of the source \"§\") shift fees/waivers into the wrong account columns. These mapping errors are material for QA of which account type a charge applies to.",
+      "errors": [
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "In the image the row '• Via HSBC Internet Banking' shows 'Waived§' under the 'Personal Integrated Account' column and also 'Waived§' under the 'HSBC Premier' column (the two lighter-grey cells in the image, i.e. the 2nd and 4th charge columns). The 'Personal Customer' column (left-most charge column) is visually empty for that row.",
+          "extracted_observation": "Parsed row_id 4 has 'Waived$' recorded under column_start=1 and column_start=3 (these correspond to 'Personal Customer' and 'HSBC One' in the extracted column mapping), i.e. the extracted waivers are placed one column to the left compared to the visible source.",
+          "impact": "Major: which customer segment (Personal Customer vs Personal Integrated Account vs HSBC One etc.) is charged vs waived is incorrect for these rows, making the extracted table unreliable for per-account fee lookups."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "In the image the row '• Via HSBC branches' shows HK$180§ under the 'HSBC One' column, HK$160§ under 'HSBC Premier', and HK$100§ under 'HSBC Jade' (right-side columns); HK$200§ is visible under 'Personal Integrated Account' (second charge column).",
+          "extracted_observation": "Parsed row_id 6 lists HK$200$, HK$180$, HK$160$, HK$100$ mapped to column_start values 1..4 (i.e. 'Personal Customer' through 'HSBC Premier'), leaving 'HSBC Jade' blank. The values are shifted left by one column compared to the visible source.",
+          "impact": "Major: numeric fees are associated with the wrong account types (shifted left), which would mislead any automated or human QA that relies on correct column alignment."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Footnote marker shown in the source as '§' next to waiver/amounts (e.g. 'Waived§', 'HK$200§') and elsewhere the document uses symbols like †, ~, ±, ^, ®.",
+          "extracted_observation": "Multiple extracted cells show a trailing '$' character (e.g. 'Waived$', 'HK$200$') instead of the correct '§' marker. Other footnote symbols (†, ^, ®, ±, ~) appear correctly in the parsed text, but the '§' symbol is consistently mis-recognized as '$'.",
+          "impact": "Minor-to-moderate: footnote associations may be missed or mis-read due to symbol substitution; this affects interpretation of conditions linked to the '§' footnote."
+        },
+        {
+          "kind": "header",
+          "severity": "minor",
+          "source_observation": "The second header line under 'Payment through Real Time Gross Settlement (RTGS)†*' is a separate explanatory line in the source: 'Each real time outward RTGS payment to the credit of an account held with other local banks~'.",
+          "extracted_observation": "The extracted table combined these two lines into one long cell text for the RTGS header row (row_id 3).",
+          "impact": "Minor: semantic content is preserved but line separation differs; this does not materially alter fees but is a formatting difference."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "The source table shows distinct logical records for each bullet/line (e.g. '• Via HSBC Internet Banking', '• Via HSBC Mobile Banking', '• Via HSBC branches') and other single-line fee items; there are no visual continuations that join a single logical record across separate visual rows.",
+        "extracted_observation": "Parsed rows keep each bullet or single-line item as a discrete row (parsed_row_ids 4,5,6 for the three 'Via HSBC ...' lines etc.), so the parser did not split a single logical record into multiple parsed rows.",
+        "reason": "Although many values were mis-mapped to the wrong columns, the parser preserved the row-level grouping of source records (no single source record was split across multiple parsed rows).",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              4,
+              5,
+              6
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "The image shows three separate bullet rows under RTGS (Internet Banking, Mobile Banking, branches), each a separate logical record with its own charge cells.",
+            "extracted_observation": "Parsed rows 4,5,6 each correspond to those three bullets and kept their values in the same parsed row (though column assignment of the values is incorrect).",
+            "reason": "Row grouping preserved; values are present in the same parsed row as the corresponding item, so this is not a split-of-record error."
+          },
+          {
+            "parsed_row_ids": [
+              7,
+              8,
+              9
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Subsequent single-line fee items (additional handling fee, amendment/enquiry/cancellation charge, inward payment waiver) are each single logical rows in the image.",
+            "extracted_observation": "Parsed rows 7..9 capture these as single rows with values attached in the same parsed row.",
+            "reason": "No splitting of single logical records observed; relationship preserved."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.55,
+        "overall_score": 0.55
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "split_source_record:0",
+          "split_source_record:1"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p013_b0002",
+    "page": 13,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_12_table_body_3.jpg",
+    "page_image": "output/parsing/pages/page_013.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.55,
+      "overall_score": 0.55,
+      "rationale": "Many cell values and footnote markers are captured correctly, and most bullet/sub-item rows are preserved. However several monetary values that in the source are shown only in the central (HSBC One) charge column have been assigned as spanning all charge columns (colspan across all five charge columns). This is a structural/mapping error that can misattribute fees to customer segments.",
+      "errors": [
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Cancellation fee row: the printed value '0.15% of the loan amount subject to a minimum of HK$5,000' is visually placed under the HSBC One column only (the central charge column).",
+          "extracted_observation": "Parsed row_id 2 has that value with column span across all five charge columns (column_start=1, column_end=5 / colspan=5).",
+          "impact": "Misattributes the cancellation fee to all customer segments instead of the single HSBC One column — could lead to incorrect fee lookup by customer type."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Custody of non-discharged deeds after full loan repayment shows 'HK$4,000 per year' under the HSBC One column only in the source image.",
+          "extracted_observation": "Parsed row_id 13 records 'HK$4,000 per year' as spanning all five charge columns (column_start=1, column_end=5 / colspan=5).",
+          "impact": "Fee appears to apply to all segments in the extraction but in source is shown only for one column (misleading attribution)."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Late charge row in the image displays 'HK$380' under the central (HSBC One) charge column only.",
+          "extracted_observation": "Parsed row_id 15 has 'HK$380' spanning all five charge columns (column_start=1, column_end=5 / colspan=5).",
+          "impact": "Extraction suggests every customer segment is charged HK$380, whereas the source places it under one column — incorrect assignment."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Full prepayment charge bullets (If within 1st/2nd/3rd year of drawdown) show the percentages aligned in the central charge area in the source (3%, 2%, 1%).",
+          "extracted_observation": "Parsed rows 18–20 each record the percentages with colspan across all five charge columns (column_start=1, column_end=5 / colspan=5).",
+          "impact": "Percentages are attributed to all charge columns rather than the single central column; user queries by segment could return wrong values."
+        },
+        {
+          "kind": "header",
+          "severity": "minor",
+          "source_observation": "Cancellation fee has a separate small-line note 'Each application' under the fee title in the source.",
+          "extracted_observation": "Parsed combined the two lines into one cell text 'Cancellation fee1Each application'.",
+          "impact": "Formatting loss only; meaning preserved but line separation is lost (minor)."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "FAIL",
+        "source_observation": "Several source logical records (e.g., Cancellation fee, Custody of non-discharged deeds, Late charge, Full prepayment bullet items) clearly show their charge values positioned under the single central charge column (HSBC One).",
+        "extracted_observation": "Parsed rows 2, 13, 15, 18, 19, 20 attach those same charge values as spanning all charge columns (parsed_row_ids referenced below).",
+        "reason": "The extraction did not preserve the column-to-value relationship for these source records; values were incorrectly expanded across all charge columns (structural mapping error). Because original record-to-column associations are broken, logical integrity fails.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              2
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Cancellation fee is one logical record with its charge shown under the HSBC One column only.",
+            "extracted_observation": "Parsed row_id 2 text '0.15% of the loan amount subject to a minimum of HK$5,000' uses colspan across all charge columns (column_start=1 column_end=5).",
+            "reason": "Value was broadened to all columns, breaking the source association to the single central column."
+          },
+          {
+            "parsed_row_ids": [
+              13
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Custody of non-discharged deeds after full loan repayment shows 'HK$4,000 per year' under the central charge column.",
+            "extracted_observation": "Parsed row_id 13 assigns that amount across all five charge columns (column_start=1 column_end=5).",
+            "reason": "Extraction expanded a single-column charge to all columns."
+          },
+          {
+            "parsed_row_ids": [
+              15
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Late charge is printed with 'HK$380' under the HSBC One column only.",
+            "extracted_observation": "Parsed row_id 15 shows 'HK$380' spanning all charge columns (column_start=1 column_end=5).",
+            "reason": "Column mapping lost; charge attributed to all segments."
+          },
+          {
+            "parsed_row_ids": [
+              18,
+              19,
+              20
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Full prepayment charge bullets (1st/2nd/3rd year) show percentages located in the central charge area in the source.",
+            "extracted_observation": "Parsed rows 18–20 each assign the percentage to all five charge columns (column_start=1 column_end=5).",
+            "reason": "Each bullet is a single logical record with a value for the central column only; extraction attributes them to all columns."
+          },
+          {
+            "parsed_row_ids": [
+              3,
+              4,
+              5,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              14,
+              16,
+              17,
+              21,
+              22
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Many rows (change of mortgage plan, repayment plan, guarantor, the request-for-extra-copy bullets, lease consent, issuance of redemption statement, and the partial prepayment bullet) have per-segment values or subitems that align with the parsed columns.",
+            "extracted_observation": "Parsed rows preserve per-column values (e.g., HK$100 / HK$50 / Waived patterns for the bullet items) and maintain logical grouping of header + bullets.",
+            "reason": "For these rows the extractor preserved which segment column each value belongs to and did not split single logical records across multiple parsed rows."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.55,
+        "overall_score": 0.55
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "logical_row_integrity",
+          "group:0",
+          "group:1",
+          "group:2",
+          "group:3",
+          "split_source_record:3",
+          "split_source_record:4"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p014_b0001",
+    "page": 14,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_13_table_body_2.jpg",
+    "page_image": "output/parsing/pages/page_014.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.69,
+      "overall_score": 0.69,
+      "rationale": "Extraction accurately captured all item rows, condition bullets and corresponding fees (Waived, HK$380 per month, Nil). Header and footnote marker (¹) present. Only minor issues: an artificial markdown separator row ('---') appears in the parsed output and a few minor spacing/formatting differences in bullet text, which do not affect factual values or row-value associations.",
+      "errors": [
+        {
+          "kind": "addition",
+          "severity": "minor",
+          "source_observation": "The source table shows a red header row and normal table rows; there is no literal '---' separator text.",
+          "extracted_observation": "Parsed row_id 1 contains '---' (a markdown table separator) which does not appear in the image.",
+          "impact": "Low — harmless formatting artifact that does not change any data values or associations."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Bulleted condition text in the source shows a space after the bullet in some lines (e.g. '• HK$1,000,000 and above').",
+          "extracted_observation": "Some parsed bullet texts omit a space after the bullet (e.g. '•HK$1,000,000 and above').",
+          "impact": "Low — only a trivial whitespace/formatting difference, values and meaning unchanged."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "Each product (HSBC Jade, HSBC Premier, HSBC One, Personal Integrated Account, Super Ease) is presented as a logical service with descriptive lines and, for Jade/Premier, two condition bullets each with an explicit fee shown on the right.",
+        "extracted_observation": "Parsed rows preserve the per-condition association of fees: bullets for 'HK$1,000,000 and above' and 'Below HK$1,000,000' retain their respective fees (Waived / Waived for Jade; Waived / HK$380 per month for Premier). Descriptive lines (product name and 'For customer with a Total Relationship Balance of') appear as separate rows but do not separate a condition from its fee.",
+        "reason": "Although descriptive lines were parsed as their own rows, every condition bullet remains paired with its correct fee; no single logical condition was split such that its value was detached from its description.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "HSBC Jade shown with a descriptor line and two condition bullets ('HK$1,000,000 and above' and 'Below HK$1,000,000') each with a fee.",
+            "extracted_observation": "Parsed rows r2 ('HSBC Jade'), r3 ('For customer with a Total Relationship Balance of'), r4 (bullet 'HK$1,000,000 and above' -> 'Waived'), r5 (bullet 'Below HK$1,000,000' -> 'Waived').",
+            "reason": "Both condition bullets retain their associated fee values; descriptive lines appearing as separate rows do not break association."
+          },
+          {
+            "parsed_row_ids": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "HSBC Premier shown with a descriptor line and two condition bullets, with fees 'Waived' and 'HK$380 per month'.",
+            "extracted_observation": "Parsed rows r6 ('HSBC Premier'), r7 ('For customer with a Total Relationship Balance of'), r8 (bullet 'HK$1,000,000 and above' -> 'Waived'), r9 (bullet 'Below HK$1,000,000' -> 'HK$380 per month').",
+            "reason": "Each bullet condition retains its correct fee; no splitting that detaches fee from condition."
+          },
+          {
+            "parsed_row_ids": [
+              10
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "HSBC One row with fee 'Nil'.",
+            "extracted_observation": "Parsed row r10 ('HSBC One' -> 'Nil').",
+            "reason": "Single row mapping preserved."
+          },
+          {
+            "parsed_row_ids": [
+              11
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Personal Integrated Account row with fee 'Nil'.",
+            "extracted_observation": "Parsed row r11 ('Personal Integrated Account' -> 'Nil').",
+            "reason": "Single row mapping preserved."
+          },
+          {
+            "parsed_row_ids": [
+              12
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Super Ease row with fee 'Nil'.",
+            "extracted_observation": "Parsed row r12 ('Super Ease' -> 'Nil').",
+            "reason": "Single row mapping preserved."
+          },
+          {
+            "parsed_row_ids": [
+              0,
+              1
+            ],
+            "status": "PASS",
+            "source_single_logical_record": false,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Header row with column titles; no data values attached.",
+            "extracted_observation": "Parsed row r0 contains header texts; parsed row r1 contains a markdown separator '---' (artifact).",
+            "reason": "Header correctly identified; separator is an added artifact but doesn't affect data rows."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.95,
+        "overall_score": 0.95
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "split_source_record:0",
+          "split_source_record:1"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p015_b0002",
+    "page": 15,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_14_table_body_3.jpg",
+    "page_image": "output/parsing/pages/page_015.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.95,
+      "overall_score": 0.8,
+      "rationale": "The extracted table body (headers and four data rows) matches the visible text and values in the source image, with correct mapping of each Item to its Charge and preservation of wrapped lines inside cells. The extraction omitted the footnote text associated with the superscript '1' on 'Late Charge', which is present on the page under the table; this omission affects overall completeness but does not break the table body mapping.",
+      "errors": [
+        {
+          "kind": "footnote",
+          "severity": "major",
+          "source_observation": "Below the table on the page there is a footnote starting with '1 If you fail to make payment in full when due (including where there are insufficient funds in the repayment account), we may charge, without prior notice, a late charge in addition to interest on the overdue amount.' (visible in the full-page image beneath the table).",
+          "extracted_observation": "No footnote text was captured in the parsed_table_content or footnotes array; only the superscript '1' was appended to the 'Late Charge' label as 'Late Charge1'.",
+          "impact": "QA impact: major — the omitted footnote contains a substantive policy/condition that clarifies the Late Charge application and is important for legal/financial accuracy."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "Each visible row in the source table is a separate item (Late Charge¹; Early Repayment Fee; Handling Charge; Deferred Payment). Wrapped lines (e.g., Early Repayment Fee parentheses line) are visual wraps within their cells rather than separate records.",
+        "extracted_observation": "Parsed rows 2–5 correspond to the four distinct source rows and each row's charge text is kept in the same parsed cell (no split rows or detached values). See parsed_row_ids 2,3,4,5.",
+        "reason": "No source record was split across multiple parsed rows; line wraps inside cells were preserved as single parsed rows.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              2
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Late Charge¹ appears as a single source row with its charge text on the same line(s).",
+            "extracted_observation": "Parsed row_id 2 contains 'Late Charge1' and the full charge text 'HK$400 per default and overdue interest at a rate of 2.25% per month on the overdue monthly repayment(s)'.",
+            "reason": "Late Charge and its charge text are preserved in one parsed row."
+          },
+          {
+            "parsed_row_ids": [
+              3
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Early Repayment Fee is one source record spanning two visual lines (main text and parenthetical).",
+            "extracted_observation": "Parsed row_id 3 contains the full text '2% of outstanding principal amount plus repayment of any applicable promotional offers (subject to promotional terms and conditions)'.",
+            "reason": "The wrapped parenthetical was kept within the same parsed cell, preserving the record."
+          },
+          {
+            "parsed_row_ids": [
+              4
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Handling Charge is a single source line with its condition.",
+            "extracted_observation": "Parsed row_id 4 contains '1% per annum of loan amount or Subject to Promotional Offer if applicable'.",
+            "reason": "Handling Charge and its charge text are preserved in one parsed row."
+          },
+          {
+            "parsed_row_ids": [
+              5
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Deferred Payment is a single source row with one charge text line.",
+            "extracted_observation": "Parsed row_id 5 contains 'For 1st repayment: 2.25% per month on approved loan amount, calculated on daily basis'.",
+            "reason": "Deferred Payment and its charge text are preserved in one parsed row."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.95,
+        "overall_score": 0.8
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": true,
+        "blocked_by": [],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p015_b0004",
+    "page": 15,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_14_table_body_5.jpg",
+    "page_image": "output/parsing/pages/page_015.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.95,
+      "overall_score": 0.95,
+      "rationale": "Extracted table matches the visible source text and numeric values exactly; headers and three data rows are present and correctly mapped. No missing/extra rows, and no evidence of a logical split across multiple parsed rows.",
+      "errors": [],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "The visible source table under 'Revolving Credit Facility' shows a two-column table with header 'Item' and 'Charge' and three distinct data rows: 'Annual Fee' with '1% of the limit (maximum HK$1,000)'; 'Late Charge' with '8% flat on payment in arrears (minimum HK$100, maximum HK$200) plus Prevailing Rate'; and 'Unauthorized Overdraft Handling Charge' with 'HK$120'. Each row appears as a single logical record in the image.",
+        "extracted_observation": "Parsed rows r2, r3 and r4 correspond to the three data rows and each contains the full item text and its charge value in the same parsed row.",
+        "reason": "Each source record is represented by one parsed row and the association of description to charge is preserved.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              2
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Row showing 'Annual Fee' — charge text '1% of the limit (maximum HK$1,000)'.",
+            "extracted_observation": "Parsed row r2 contains 'Annual Fee' and '1% of the limit (maximum HK$1,000)'.",
+            "reason": "Single visible record mapped to single parsed row with value preserved."
+          },
+          {
+            "parsed_row_ids": [
+              3
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Row showing 'Late Charge' — charge text '8% flat on payment in arrears (minimum HK$100, maximum HK$200) plus Prevailing Rate'.",
+            "extracted_observation": "Parsed row r3 contains 'Late Charge' and the full corresponding charge text.",
+            "reason": "Single visible record mapped to single parsed row with value preserved."
+          },
+          {
+            "parsed_row_ids": [
+              4
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Row showing 'Unauthorized Overdraft Handling Charge' — charge text 'HK$120'.",
+            "extracted_observation": "Parsed row r4 contains 'Unauthorized Overdraft Handling Charge' and 'HK$120'.",
+            "reason": "Single visible record mapped to single parsed row with value preserved."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.95,
+        "overall_score": 0.95
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": true,
+        "blocked_by": [],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p015_b0006",
+    "page": 15,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_14_table_body_7.jpg",
+    "page_image": "output/parsing/pages/page_015.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.33,
+      "overall_score": 0.3,
+      "rationale": "The extraction has major structural and text errors. The parser merged multiple distinct source rows (Late Payment Charge; Unauthorised Overdraft Interest Rate; Unauthorised Overdraft Handling Charge; Overdraft Protection Interest Rate) into a single parsed row and concatenated their cell values, which breaks logical row integrity. Several numeric/text values are garbled (e.g. 'Maximum: HK$700' becomes corrupted), and the multi-level header (account types / Clean vs Secured Credit) is flattened and concatenated, losing column/subcolumn structure. These issues make the table unreliable for factual QA.",
+      "errors": [
+        {
+          "kind": "mapping",
+          "severity": "critical",
+          "source_observation": "The source shows four separate rows in the lower part of the table, each with its own label on the left: 'Late Payment Charge (Minimum Payment)', 'Unauthorised Overdraft Interest Rate', 'Unauthorised Overdraft Handling Charge', and 'Overdraft Protection Interest Rate'. Each has its own cell values across the account-type columns (e.g. 'Not applicable' / 'HK$80' / 'Not applicable', 'HSBC Best Lending Rate +8%' etc.).",
+          "extracted_observation": "All four labels were merged into one left-hand cell in parsed row_id 4: 'Late Payment Charge (Minimum Payment) Unauthorised Overdraft Interest Rate Unauthorised Overdraft Handling Charge Overdraft Protection Interest Rate' and the corresponding right-hand column values are concatenated (e.g. r4_c1 = 'Not applicable HSBC Best Lending Rate +8% HK$120 Not applicable').",
+          "impact": "critical for QA: separate fees and rates are no longer distinguishable; values cannot be reliably associated with their labels."
+        },
+        {
+          "kind": "text|value",
+          "severity": "major",
+          "source_observation": "Service Fee cell under 'Personal Overdraft' reads: 'Annual Fee : 1 % of the overdraft limit (Minimum: HK$200, Maximum: HK$700)'.",
+          "extracted_observation": "Parsed r3_c1 is heavily corrupted: 'Annual Fee : 1 % of M thaex oimveurmdr:a HftK l$im70it0) (Minimum: HK$200,'.",
+          "impact": "Major: numeric maximum (HK$700) and phrase integrity are lost, so amounts cannot be trusted."
+        },
+        {
+          "kind": "header",
+          "severity": "major",
+          "source_observation": "The source header uses two levels: top header 'Charge' with subcolumns 'Personal Overdraft', 'HSBC One and Personal Integrated Account' (which itself has 'Clean Credit' and 'Secured Credit'), and 'HSBC Premier and HSBC Jade' (also with 'Clean Credit' and 'Secured Credit').",
+          "extracted_observation": "Parser flattened/concatenated header text into single cells (e.g. r2_c2 = 'HSBC One and Personal Integrated Account Clean Credit Secured Credit Monthly Fee: pro-rated on'), losing the explicit Clean vs Secured column separation and mixing header text with a monthly-fee sentence.",
+          "impact": "Major: column semantics (Clean vs Secured) are ambiguous or lost, making column-level comparisons unreliable."
+        },
+        {
+          "kind": "addition|concatenation",
+          "severity": "major",
+          "source_observation": "In the source the 'Monthly Fee: pro‑rated on HK$50 based on utilisation % of the credit limit in the previous month, maximum HK$50' appears as the Service Fee text under the Clean Credit columns (separate cells).",
+          "extracted_observation": "That monthly-fee sentence appears concatenated into header/other cells rather than cleanly as the Service Fee cell; parsed r2/r3 cells intermix header and fee sentences (and are garbled).",
+          "impact": "Major: placement of fee descriptions is incorrect, so values/conditions are not reliably associated with the right account type."
+        },
+        {
+          "kind": "text|value",
+          "severity": "minor",
+          "source_observation": "Unauthorised Overdraft Handling Charge values in source per column are visible individually (e.g. 'HK$120' under some columns and 'HK$100' under HSBC Premier Secured Credit).",
+          "extracted_observation": "Those values appear in parsed content but are concatenated with neighboring row values (e.g. r4_c1 contains '...HK$120...' but merged with other rates/text).",
+          "impact": "Minor to Major depending on context: numbers may be present but association to the correct label is unreliable due to concatenation."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "FAIL",
+        "source_observation": "The source table clearly shows separate horizontal rows for: Service Fee; Late Payment Charge (Minimum Payment); Unauthorised Overdraft Interest Rate; Unauthorised Overdraft Handling Charge; Overdraft Protection Interest Rate — each with their own row and corresponding values across the account-type columns.",
+        "extracted_observation": "Parsed rows: 0 = top header 'Charge' (ok), 1 = '---' divider, 2 = header row with 'Item' and flattened account labels, 3 = 'Service Fee' row (present but text garbled), 4 = a single parsed row that concatenates four distinct source rows (labels + values).",
+        "reason": "One parsed row (row_id 4) collapses multiple distinct source records into one, so logical records are not preserved.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              0
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Top-level header 'Charge' spanning the right columns.",
+            "extracted_observation": "Parsed r0_c2 = 'Charge' (header captured).",
+            "reason": "Header text present and associated with the right area (though subheaders later are flattened)."
+          },
+          {
+            "parsed_row_ids": [
+              1
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "A visual divider/separator exists below the header.",
+            "extracted_observation": "Parsed r1 shows '---' (divider row).",
+            "reason": "Parsing preserved the divider row (formatting); harmless."
+          },
+          {
+            "parsed_row_ids": [
+              2
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Primary column labels appear in the source (left 'Item' and account-type headings across).",
+            "extracted_observation": "Parsed r2 contains 'Item' and concatenated account headings.",
+            "reason": "Parser captured the main header row as a single logical record; although subcolumn separation was lost, this row was not split."
+          },
+          {
+            "parsed_row_ids": [
+              3
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "There is a single 'Service Fee' source row with separate cells under each account column.",
+            "extracted_observation": "Parsed r3 has 'Service Fee' in left cell and corresponding values in right cells (though some text is garbled).",
+            "reason": "The service-fee row was kept as one parsed row and retains cell associations (content integrity is degraded but structure preserved)."
+          },
+          {
+            "parsed_row_ids": [
+              4
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": false,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Source shows four distinct rows (Late Payment Charge (Minimum Payment); Unauthorised Overdraft Interest Rate; Unauthorised Overdraft Handling Charge; Overdraft Protection Interest Rate) each in their own horizontal row with individual values per column.",
+            "extracted_observation": "Parsed r4 collapsed these into a single left-hand cell containing all four labels concatenated and each column cell contains a concatenation of the four columns' values (e.g. r4_c1 = 'Not applicable HSBC Best Lending Rate +8% HK$120 Not applicable').",
+            "reason": "Multiple separate source records were merged into one parsed row, breaking the mapping between labels and their respective values."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.33,
+        "overall_score": 0.3
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "logical_row_integrity",
+          "group:4"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p016_b0002",
+    "page": 16,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_15_table_body_3.jpg",
+    "page_image": "output/parsing/pages/page_016.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.92,
+      "overall_score": 0.88,
+      "rationale": "The parsed table reproduces the table structure, column headers, and the vast majority of cell text and numeric values. Row/column mappings and multi-column spans (cash advance, APR, finance charge, etc.) are preserved. Only minor formatting/footnote marker issues and small spacing/line-wrapping differences are visible; these do not materially affect the factual content of the table but affect presentation and footnote association.",
+      "errors": [
+        {
+          "kind": "addition",
+          "severity": "minor",
+          "source_observation": "The table heading/section label on the page is 'G. Cards' and the subheading 'G1. Personal credit cards' appears above the table.",
+          "extracted_observation": "Parsed table content does not include the 'G. Cards' / 'G1. Personal credit cards' heading in the top of the table HTML content (only the table itself is present).",
+          "impact": "Low — contextual caption/section heading missing from parsed table may affect locating the table in the document but does not change table cell values."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "The source shows the 'Duplicate statement' label and on the next line the words 'Each statement' (visually separated / line-broken).",
+          "extracted_observation": "Parsed cell text shows 'Duplicate statementEach statement' (no intervening space/newline).",
+          "impact": "Minor — formatting/spacing issue only; meaning is preserved for QA but text differs slightly from source."
+        },
+        {
+          "kind": "footnote",
+          "severity": "minor",
+          "source_observation": "The page contains multiple footnote markers and explanatory notes in the lower-left area (superscripts and numbered notes visible).",
+          "extracted_observation": "Some footnote markers in parsed table appear inconsistent or garbled (examples: 'Cash advance fee7' in the parsed row label and caret '^' shown in duplicate-statement values). The parsed table text includes superscript-like markers but the extracted footnote list provided separately does not clearly map all of these markers.",
+          "impact": "Minor — footnote markers are preserved in-line but association to the extracted footnote text is unclear; could affect interpretation of minimum amounts/conditions if the footnote mapping is needed for precise rules."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "Each visible horizontal row or logical section in the source image corresponds to a single table record or a section header (for example: 'Cash advance fee' header followed by 'From ATM' and 'Over-the-counter advances' detail rows). Long text blocks (finance charge, APR, foreign-currency fee explanation) are visually contained in single rows/cells.",
+        "extracted_observation": "Parsed rows correspond one-to-one with the source rows/sections, with appropriate colspan usage for multi-column cells (e.g., cash-advance handling text spans columns 1–9 and 10–12 as in source). No source logical record is split into multiple parsed rows where the value was separated from its description.",
+        "reason": "Inspection of the page image shows that the parser preserved the association between each service/label and its values; long wrapped text is kept within single cells rather than being split into separate rows.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              9
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Section header 'Cash advance fee' appears as a single logical section on the source row, followed by two detail rows for ATM and over-the-counter.",
+            "extracted_observation": "Parsed rows 9 (header), 10 (From ATM), and 11 (Over-the-counter advances) preserve the header + details relationship, with correct colspans.",
+            "reason": "Header row retained and the two detail rows include their handling-fee text spanning the same column ranges as on the source; no split of a single record across multiple parsed rows."
+          },
+          {
+            "parsed_row_ids": [
+              13
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "The 'Duplicate statement' item is visually line-broken (label and 'Each statement' on separate visual lines) in the source.",
+            "extracted_observation": "Parsed row 13 contains the combined text in a single cell preserving the logical record and associated fees (HK$30/US$4/HK$30).",
+            "reason": "Although line-wrapping differs, parsing preserved the logical record and fee assignments."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.92,
+        "overall_score": 0.88
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": true,
+        "blocked_by": [],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p017_b0001",
+    "page": 17,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_16_table_body_1.jpg",
+    "page_image": "output/parsing/pages/page_017.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.69,
+      "overall_score": 0.69,
+      "rationale": "Table body and headers are faithfully extracted: headings, account-type columns, per-row labels and charges (HK$ amounts and 'Waived' / 'No charge') match the visible source. Footnote markers (¹,²) on the 'Overseas ATM cash withdrawal' row are preserved and footnote text is present on the full page. No material text/number mismatches or missing rows were observed; cell text that wraps onto multiple visual lines was kept within single parsed cells.",
+      "errors": [],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "Each visual table row (e.g., 'Annual fee'; 'Overseas ATM cash withdrawal' and its sub-rows such as 'From the HSBC Group's ATM network outside of HK', 'For overseas networks/sites (BancNet in the Philippines)'; 'From Visa/Plus network'; etc.) appears as distinct rows in the image and retains its associated charge values in the extracted table.",
+        "extracted_observation": "Parsed rows correspond to the visual rows (examples: row_id 3 = 'Annual fee' with 'Waived' cells; row_id 4 = 'Overseas ATM cash withdrawal ... From the HSBC Group\\'s ATM network outside of HK' with 'HK$20 per transaction' / 'Waived'; row_id 6 = 'From Visa/Plus network' with 'HK$40 per transaction(...)').",
+        "reason": "The parser preserved each source record as a single parsed row and attached the correct charge cells to those rows; visual line-wrapping within cells was not split into separate parsed rows.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              3
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "source_observation": "Row labelled 'Annual fee' with a single 'Waived' indicator visible aligned under the charge columns.",
+            "extracted_observation": "parsed row_id 3: 'Annual fee' with 'Waived' spanning the charge columns (colspan 1-3 and colspan 4-5 as appropriate).",
+            "reason": "The 'Annual fee' line is preserved as one logical record and the 'Waived' value remains attached to it."
+          },
+          {
+            "parsed_row_ids": [
+              4
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "source_observation": "The visual row 'Overseas ATM cash withdrawal' followed by the sub-line 'From the HSBC Group's ATM network outside of HK' appears together as one item.",
+            "extracted_observation": "parsed row_id 4: combined description 'Overseas ATM cash withdrawal ... From the HSBC Group\\'s ATM network outside of HK' with HK$20 per transaction / Waived in the corresponding charge cells.",
+            "reason": "Parser kept the service description and its charge values in the same parsed row; no splitting of the logical record occurred."
+          },
+          {
+            "parsed_row_ids": [
+              5
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "source_observation": "The subsequent visual row 'For overseas networks/sites (BancNet in the Philippines)' is a distinct line under the Overseas ATM section.",
+            "extracted_observation": "parsed row_id 5: 'For overseas networks/sites (BancNet in the Philippines)' with HK$20 per transaction in the charge columns.",
+            "reason": "This sub-item is represented as its own parsed row with charges correctly attached."
+          },
+          {
+            "parsed_row_ids": [
+              6
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "source_observation": "Visual row 'From Visa/Plus network' with the parenthetical note '(including for secondary account(s) using a Visa card)'.",
+            "extracted_observation": "parsed row_id 6: 'From Visa/Plus network' with 'HK$40 per transaction (including for secondary account(s) using a Visa card)' in charge cells.",
+            "reason": "The parser preserved the full text (including the parenthetical) and its associated charge in a single parsed row."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.95,
+        "overall_score": 0.95
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "group:0",
+          "group:1",
+          "group:2",
+          "group:3"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p018_b0001",
+    "page": 18,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_17_table_body_1.jpg",
+    "page_image": "output/parsing/pages/page_018.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.55,
+      "overall_score": 0.55,
+      "rationale": "Table text is mostly recognized, footnote markers present, and row boundaries preserved, but several cells were merged across account columns (wrong colspans) causing incorrect mapping of fees to specific account types. These mapping errors materially affect which account is charged which fee.",
+      "errors": [
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Annual fee row in the source shows the word 'Waived' clearly under the HSBC One column (second account column) and under the HSBC Jade column (fourth account column) only.",
+          "extracted_observation": "The extractor placed two 'Waived' cells using colspans that cover columns 1-2 and 3-4 (r3_c1 column_start=1 column_end=2 and r3_c2 column_start=3 column_end=4), effectively assigning 'Waived' also to the Personal Integrated Account (col 1) and HSBC Premier (col 3).",
+          "impact": "Major — users/test automation could incorrectly conclude that different account types have the annual fee waived (or not) when the source shows it under specific account columns only."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Row 'From non-HSBC Group's ATM network outside of HK (Mastercard/ Cirrus network)' in the source shows 'HK$40 per transaction' visually located under the HSBC One column (second account column) only, and 'Waived' under HSBC Jade (fourth column).",
+          "extracted_observation": "Extractor assigned 'HK$40 per transaction' with a colspan covering columns 1-2 (r5_c1 column_start=1 column_end=2), which attributes the HK$40 fee to the Personal Integrated Account (col 1) as well as HSBC One (col 2).",
+          "impact": "Major — fee attribution to the wrong account(s) can lead to incorrect fee reporting and decision-making."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Row 'From non-HSBC Group's ATM network in HK (Mastercard/ Cirrus network)' in the source shows 'HK$25 per transaction' located under the HSBC One and HSBC Premier columns (second and third account columns) and 'Waived' under HSBC Jade (fourth column).",
+          "extracted_observation": "The extractor produced one 'HK$25 per transaction' with colspan 1-2 (r7_c1 column_start=1 column_end=2) and another single-column 'HK$25 per transaction' at column 3 (r7_c2). This incorrectly attributes the first HK$25 to Personal Integrated Account (col 1) together with HSBC One, rather than only HSBC One.",
+          "impact": "Major — incorrect per-account fee values lead to misleading data for downstream QA or customers."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Card replacement fee area in the source shows the HK$50 explanatory text placed under HSBC One and HSBC Premier columns (second and third account columns). The Personal Integrated Account column appears empty in that zone.",
+          "extracted_observation": "Extractor created an HK$50 cell spanning columns 1-2 (r10_c1 column_start=1 column_end=2) and separately HK$50 in column 3 (r10_c2), which assigns HK$50 to the Personal Integrated Account (col 1) even though the source does not show it there.",
+          "impact": "Major — misassignment of replacement fee to an account that the source does not specify could cause incorrect billing information."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "FAIL",
+        "source_observation": "Rows in the source are visually single logical records (e.g., 'Annual fee', 'From non-HSBC Group's ATM network outside of HK', 'From non-HSBC Group's ATM network in HK', 'Card replacement fee') each with values placed under specific account columns. The source does not show these values spanning or shared across adjacent account columns in the way the extraction indicates.",
+        "extracted_observation": "Parsed row ids with incorrect column spans: row_id 3 (Annual fee) uses colspans 1-2 and 3-4; row_id 5 (non-HSBC outside HK) uses colspan 1-2 for HK$40; row_id 7 (non-HSBC in HK) uses colspan 1-2 for one HK$25; row_id 10 (Card replacement fee) uses colspan 1-2 for HK$50 (parsed_rows: 3, 5, 7, 10).",
+        "reason": "Parsing merged adjacent account columns into single cells (incorrect colspans), breaking the one-to-one mapping between an account column and its value. Although each table row is present, the relationships between each account column and its value are not preserved.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              3
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Annual fee row shows 'Waived' only under HSBC One (col 2) and HSBC Jade (col 4).",
+            "extracted_observation": "Parsed r3 contains two Waived cells with colspans 1-2 and 3-4, assigning Waived to Personal Integrated Account (col 1) and HSBC Premier (col 3) incorrectly.",
+            "reason": "Extractor merged columns so the value-to-account mapping is incorrect."
+          },
+          {
+            "parsed_row_ids": [
+              5
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "The 'From non-HSBC Group's ATM network outside of HK' fee shows HK$40 under HSBC One only.",
+            "extracted_observation": "Parsed r5 assigned HK$40 with colspan covering columns 1-2 (Personal Integrated Account and HSBC One).",
+            "reason": "Colspan causes fee to be associated with the wrong account column."
+          },
+          {
+            "parsed_row_ids": [
+              7
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "The 'From non-HSBC Group's ATM network in HK' row shows HK$25 under HSBC One and HSBC Premier (cols 2 and 3).",
+            "extracted_observation": "Parsed r7 gives one HK$25 spanning cols 1-2 and another HK$25 at col 3, thereby incorrectly including Personal Integrated Account (col 1).",
+            "reason": "Merged colspan misattributes a fee to an account that the source does not indicate."
+          },
+          {
+            "parsed_row_ids": [
+              10
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Card replacement fee explanatory HK$50 text visually belongs under HSBC One and HSBC Premier columns (cols 2 and 3).",
+            "extracted_observation": "Parsed r10 contains an HK$50 cell spanning cols 1-2 plus another HK$50 at col 3, assigning HK$50 to Personal Integrated Account (col 1) incorrectly.",
+            "reason": "Incorrect colspan mapping changes which account the replacement fee applies to."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.55,
+        "overall_score": 0.55
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "logical_row_integrity",
+          "group:0",
+          "group:1",
+          "group:2",
+          "group:3"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p019_b0005",
+    "page": 19,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_18_table_body_5.jpg",
+    "page_image": "output/parsing/pages/page_019.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.55,
+      "overall_score": 0.55,
+      "rationale": "The extracted table captures most items and fees correctly (many 'Waived' and fee amounts match). However there are multiple structural splits of single source lines across several parsed rows (breaking logical record association), plus at least one garbled OCR line that changes the source text. These mapping and OCR errors are material for QA.",
+      "errors": [
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "The source line 'Local handling charge for telegraphic transfer to your self‑named HSBC accounts in different countries, submitted via HSBC Internet Banking/HSBC Mobile Banking 4' appears as one continuous description in the table (visible across a single shaded row and its continuation lines).",
+          "extracted_observation": "Parsed rows 15, 16 and 17 split this single source sentence into three separate rows: r15='• Local handling charge for telegraphic transfer to your self-named' (value 'Waived'), r16='HSBC accounts in different countries, submitted via HSBC Internet', r17='Banking/HSBC Mobile Banking <sup>4</sup>' (both r16 and r17 blank in value).",
+          "impact": "Major: the fee 'Waived' is attached to only the first fragment; because the description was split across rows the logical association between the full description and its value is fragmented, risking misinterpretation in QA."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "The source sentence 'Each real time outward RTGS payment to the credit of an account held with other local banks' is a single logical record (wrapped across the line).",
+          "extracted_observation": "Parsed rows 22 and 23 split the single sentence into two rows: r22='Each real time outward RTGS payment to the credit of an account held' (blank value) and r23='with other local banks' (blank value), while the related bullet fees appear on subsequent rows (r24/r25).",
+          "impact": "Major: line-wrapping was turned into separate parsed rows, breaking the single logical record; this can confuse automated mapping of the description to its fee details."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "The source item under FPS reads in one line (wrapped) 'Each Hong Kong dollar/Renminbi outward payment to the credit of an account held with other Participants9'.",
+          "extracted_observation": "Parsed rows 28 and 29 split this into r28='Each Hong Kong dollar/Renminbi outward payment to the credit of' and r29='an account held with other Participants<sup>9</sup>' (both with blank values), creating a multi-row split for a single logical record.",
+          "impact": "Major: same structural split problem — description fragmentation risks incorrect association to the fee entries that follow."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Under Mortgage services the source line 'General change, e.g. instalment amount, loan tenure, repayment option/frequency' is printed as a single logical note spanning lines.",
+          "extracted_observation": "Parsed rows 48 and 49 split that note into two rows: r48='General change, e.g. instalment amount, loan tenure,' and r49='repayment option/frequency' (both blank values).",
+          "impact": "Major: splitting a single source note into multiple rows may break downstream semantic grouping or cause orphaned fragments."
+        },
+        {
+          "kind": "text",
+          "severity": "major",
+          "source_observation": "The source text (under FPS/inward payments) clearly reads 'Each inward payment from other Participants9 and credited to HSBC Jade client's Premier Accounts'.",
+          "extracted_observation": "Parsed row 32 contains heavily garbled OCR: 'E <sub>Ja</sub>a<sub>d</sub>c<sub>e</sub>h <sub>c</sub> in<sub>li</sub>w<sub>en</sub>a<sub>t</sub>r'ds P praeymmieenrt A fcrocmoun otthser Participants<sup>9</sup> and credited to HSBC' (value 'Waived').",
+          "impact": "Major: garbled text makes the description unreadable and unreliable for QA even though the fee 'Waived' is correct; textual verification or automated matching will fail."
+        },
+        {
+          "kind": "header",
+          "severity": "minor",
+          "source_observation": "Table has a two-column header 'Items' and 'Special privileges' visible across the top in red.",
+          "extracted_observation": "Parsed header row 0 captures this correctly but also includes an extra divider row with '---' as row 1.",
+          "impact": "Minor: presence of an explicit '---' divider row is harmless formatting noise but could be cleaned up by downstream processing."
+        },
+        {
+          "kind": "mapping",
+          "severity": "minor",
+          "source_observation": "In the source the phrase 'Renminbi telegraphic transfer to mainland China through cross‑boundary Wealth Management Connect' appears as a combined line/flow where 'Wealth Management Connect' is visually connected to the cross‑boundary item.",
+          "extracted_observation": "Parsed rows separate '...through cross-boundary' (r10, Waived) and 'Wealth Management Connect' (r11, blank). The grouping/indent level may be slightly altered by the parse.",
+          "impact": "Minor: grouping/indentation change may affect semantic grouping, but the fee 'Waived' is preserved for the cross‑boundary item and 'Other Telegraphic Transfer' entries are present with correct amounts."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "FAIL",
+        "source_observation": "Multiple individual source records are printed as single logical lines (some wrapped across visual lines) — examples include the 'Local handling charge for telegraphic transfer...' sentence, the RTGS outward payment sentence, the FPS outward payment sentence, and the mortgage 'General change...' note — each displayed as one logical record (possibly wrapped).",
+        "extracted_observation": "Parsing split these single logical records into multiple parsed rows (see parsed_row_ids groups), with fee/value sometimes attached only to the first fragment or to a later bullet row, breaking the one-to-one mapping between a source record and a parsed row.",
+        "reason": "Because several single logical source records were split across multiple parsed rows and their continuation fragments were left as separate rows (with blank values), the parser did not preserve source logical records intact.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              15,
+              16,
+              17
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "The single source sentence 'Local handling charge for telegraphic transfer to your self-named HSBC accounts in different countries, submitted via HSBC Internet Banking/HSBC Mobile Banking 4' is visually a continuous description (wrapped across lines).",
+            "extracted_observation": "Parsed rows r15='• Local handling charge for telegraphic transfer to your self-named' (value 'Waived'), r16='HSBC accounts in different countries, submitted via HSBC Internet' (blank), r17='Banking/HSBC Mobile Banking <sup>4</sup>' (blank).",
+            "reason": "A single logical source record was split into multiple parsed rows; the value is attached only to the first fragment, breaking the logical association."
+          },
+          {
+            "parsed_row_ids": [
+              22,
+              23
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Source has 'Each real time outward RTGS payment to the credit of an account held with other local banks' as one logical line (wrapped).",
+            "extracted_observation": "Parsed r22='Each real time outward RTGS payment to the credit of an account held' (blank) and r23='with other local banks' (blank).",
+            "reason": "The parser created two separate rows for a wrapped single source record; logical grouping to subsequent fee bullets is therefore unclear."
+          },
+          {
+            "parsed_row_ids": [
+              28,
+              29
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Source shows 'Each Hong Kong dollar/Renminbi outward payment to the credit of an account held with other Participants9' as one logical wrapped sentence.",
+            "extracted_observation": "Parsed r28='Each Hong Kong dollar/Renminbi outward payment to the credit of' (blank) and r29='an account held with other Participants<sup>9</sup>' (blank).",
+            "reason": "Wrapped source sentence was split into separate parsed rows, breaking the logical record integrity."
+          },
+          {
+            "parsed_row_ids": [
+              48,
+              49
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Source 'General change, e.g. instalment amount, loan tenure, repayment option/frequency' appears as a single logical note under 'Change of repayment plan'.",
+            "extracted_observation": "Parsed r48='General change, e.g. instalment amount, loan tenure,' (blank) and r49='repayment option/frequency' (blank).",
+            "reason": "Single note was split across two parsed rows, fragmenting the logical record."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.55,
+        "overall_score": 0.55
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "logical_row_integrity",
+          "group:0",
+          "split_source_record:0",
+          "group:1",
+          "split_source_record:1",
+          "group:2",
+          "split_source_record:2",
+          "group:3",
+          "split_source_record:3",
+          "unreviewed_candidate:0"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p019_b0006",
+    "page": 19,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_18_table_body_6.jpg",
+    "page_image": "output/parsing/pages/page_019.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.25,
+      "overall_score": 0.25,
+      "rationale": "The extracted table captures most cell text and numeric values, but the parser frequently split single logical source records across multiple table rows (line-wrapped text becoming separate rows with empty value cells). Per the mandatory logical-row integrity rule, those splits break source-record → row mapping and are material. There are also minor artifacts (a markdown separator row).",
+      "errors": [
+        {
+          "kind": "mapping",
+          "severity": "critical",
+          "source_observation": "The source shows a single bullet: \"• Mortgage/Deed of Assignment/Sale and Purchase Agreement/Deed of Mutual Covenant\" (rendered as one logical item wrapped across two visual lines).",
+          "extracted_observation": "Parsed rows 6 and 7 split this into two separate rows: row_id 6 = \"• Mortgage/Deed of Assignment/Sale and\" (empty value) and row_id 7 = \"Purchase Agreement/Deed of Mutual Covenant\" (empty value).",
+          "impact": "High — one logical service was split into two rows without preserving the record as a single row; this breaks record-level QA and can misassociate or lose the intended relationship between item and fee."
+        },
+        {
+          "kind": "mapping",
+          "severity": "critical",
+          "source_observation": "The source displays one continuous item for ATM withdrawals: \"Cash withdrawal made through the HSBC Group’s ATM network13 using HSBC Jade Mastercard Debit Card/HSBC Premier ATM Card/Junior Pack Cash Card/HSBC Premier credit card\" (a single logical line wrapped across several visual lines).",
+          "extracted_observation": "The parser produced multiple rows for this single logical item: row_id 13 = \"Cash withdrawal made through the HSBC Group's ATM\" (value present), row_id 14 = \"network<sup>13</sup> using HSBC Jade Mastercard Debit Card/HSBC\" (empty value), row_id 15 = \"Premier ATM Card/Junior Pack Cash Card/HSBC Premier\" (empty value), row_id 16 = \"credit card\" (empty value).",
+          "impact": "High — the logical item was split into multiple parsed rows; this violates logical row integrity and can mislead consumers or automated checks about which text is tied to the fee (even if the fee appeared on the first fragment)."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "The source shows a single long description for the personal data access request: \"Personal data access request (including application for copy of voice call record and 'Chat with us' / 'HSBC HK RM CHAT' Transcript)\" as one logical record (visually wrapped).",
+          "extracted_observation": "Parser split this across rows 41, 42 and 43: row_id 41 = \"Personal data access request (including application for copy\" (value 'Waived'), row_id 42 = \"of voice call record and 'Chat with us' / 'HSBC HK RM CHAT'\" (empty value), row_id 43 = \"Transcript)\" (empty value).",
+          "impact": "High — although the fee 'Waived' appears on the first fragment, splitting the logical record into multiple rows is a structural mapping error under the rule (first-fragment-with-value plus continuation-rows must not occur)."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "Parenthetical qualifiers are visually attached to the preceding line in the source, e.g. \"(Each bag of coins)\" and \"(per customer per day)\" are qualifiers for their preceding headings.",
+          "extracted_observation": "Parser treated those qualifiers as separate rows with empty values: row_id 22 \"(Each bag of coins)\" and row_id 27 \"(per customer per day)\" are standalone rows instead of part of their heading rows.",
+          "impact": "Medium — qualifiers separated into their own rows reduce readability and risk mis-association in downstream record grouping, though the main fee values remain visible elsewhere."
+        },
+        {
+          "kind": "addition",
+          "severity": "minor",
+          "source_observation": "The source table does not show a literal markdown separator row.",
+          "extracted_observation": "Parsed row_id 1 contains '---' as a row (table separator artifact).",
+          "impact": "Low — harmless formatting/artifact; does not affect content correctness but is an unnecessary parsed row."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "FAIL",
+        "source_observation": "Multiple items in the source are single logical records that wrap across visual lines (examples visible: the mortgage/deed bullet spanning two lines; the ATM withdrawal description spanning several lines; the personal data access request spanning multiple lines). In the printed page these are single bullets/records with wrapped text.",
+        "extracted_observation": "Parser split those single logical records into multiple parsed rows (see parsed_row_ids grouped below). Continuation fragments frequently have empty value cells while the fee/label may appear only on the first fragment.",
+        "reason": "Several single source records were split across multiple parsed rows (first fragment sometimes carried the fee and continuations were empty). Per the mandatory check, splitting a single source record across multiple rows (even if the value appears on the first fragment) is a structural mapping error → FAIL.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              6,
+              7
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Single bullet in source: '• Mortgage/Deed of Assignment/Sale and Purchase Agreement/Deed of Mutual Covenant' shown as a wrapped single item.",
+            "extracted_observation": "row_id 6: '• Mortgage/Deed of Assignment/Sale and' (empty value) and row_id 7: 'Purchase Agreement/Deed of Mutual Covenant' (empty value).",
+            "reason": "The source item is one logical record; parser split it into two rows with no preservation of the single-record structure."
+          },
+          {
+            "parsed_row_ids": [
+              13,
+              14,
+              15,
+              16
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Single logical description for ATM withdrawals in source spans multiple visual lines but is one record (includes 'network13' and list of card types).",
+            "extracted_observation": "row_id 13 contains the beginning and the fee; row_ids 14–16 contain continuation fragments with empty value cells.",
+            "reason": "The logical ATM withdrawal record was split into multiple rows; relationship between full description and fee is fragmented, violating integrity rule."
+          },
+          {
+            "parsed_row_ids": [
+              15,
+              16
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Card-type list in the same ATM withdrawal record ('Premier ATM Card/Junior Pack Cash Card/HSBC Premier credit card') is one logical phrase wrapped across lines.",
+            "extracted_observation": "row_id 15 and row_id 16 are separate parsed rows for parts of the same phrase, both with empty values.",
+            "reason": "Continuation lines for the same logical phrase were extracted as independent rows."
+          },
+          {
+            "parsed_row_ids": [
+              21,
+              22
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "The source shows 'Coins changing/withdrawal/exchange to notes' followed by the parenthetical '(Each bag of coins)' as part of that heading's display.",
+            "extracted_observation": "row_id 21 = heading with value 'Waived'; row_id 22 = '(Each bag of coins)' as its own row with empty value.",
+            "reason": "Parenthetical qualifier was split into its own parsed row instead of being part of the heading row; this breaks the single-record representation."
+          },
+          {
+            "parsed_row_ids": [
+              26,
+              27
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "The source shows 'Bulk cash deposit - Hong Kong dollar notes' with '(per customer per day)' as an attached qualifier.",
+            "extracted_observation": "row_id 26 = heading; row_id 27 = '(per customer per day)' on a separate parsed row (empty value).",
+            "reason": "Qualifier separated into a standalone parsed row; single logical record was split."
+          },
+          {
+            "parsed_row_ids": [
+              41,
+              42,
+              43
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "The personal data access request and its explanatory parenthetical ending with 'Transcript)' appear as one logical item in the source (wrapped across lines).",
+            "extracted_observation": "row_id 41 contains the first fragment with value 'Waived'; row_ids 42 and 43 are continuation fragments with empty value cells.",
+            "reason": "A single logical record was split into multiple parsed rows; continuation fragments are not merged with the value-holding fragment, violating the integrity rule."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.25,
+        "overall_score": 0.25
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "logical_row_integrity",
+          "group:0",
+          "split_source_record:0",
+          "group:1",
+          "split_source_record:1",
+          "group:2",
+          "split_source_record:2",
+          "group:3",
+          "split_source_record:3",
+          "group:4",
+          "split_source_record:4",
+          "group:5",
+          "split_source_record:5"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": true
+  },
+  {
+    "unit_id": "p020_b0003",
+    "page": 20,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_19_table_body_3.jpg",
+    "page_image": "output/parsing/pages/page_020.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.69,
+      "overall_score": 0.69,
+      "rationale": "Table header and the three main service rows (Items / Special privileges; 7.2 title; three bullet services with 'Waived') are accurately extracted and correctly mapped. Footnotes 1–14 are present and associated as full-span rows; however there are minor OCR/formatting issues in the footnote text (missing spaces, a misrecognized superscript/character and stray punctuation) that do not change the factual mapping but slightly reduce fidelity.",
+      "errors": [
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Footnote 2 in the source page shows the phrase '(TRB) which includes:' followed by a bulleted list (there is a visible superscript/marker after TRB).",
+          "extracted_observation": "Parsed text shows 'TRB)i which includes:Hong Kong dollar/...' — the superscript/marker after TRB is misrecognized as 'i' and there is no space after the colon ('includes:Hong').",
+          "impact": "Minor OCR/punctuation errors that reduce readability of the footnote but do not change the underlying meaning or associations; safe for most QA but may require manual proofreading for exact punctuation/superscript."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "The footnote text in the image contains multiple bullet points separated by line breaks (e.g. 'Market value of the following investments:' then list items).",
+          "extracted_observation": "The parser consolidated the multi-line bullet list into a single long paragraph cell and removed some line breaks/spaces (e.g. 'includes:Hong Kong dollar/Renminbi/Foreign currency depositsMarket value of the following investments: ...' with missing spaces/newlines).",
+          "impact": "Minor formatting and whitespace loss in footnote 2 (and subsequent bullets) that may hinder readability but preserves the complete content and its association with the footnote number."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "A sentence in the source footnote includes closing punctuation and parenthetical phrasing without stray quote marks.",
+          "extracted_observation": "Parsed text contains stray or mismatched quotation characters in places (for example: '...account(s) \" will be included...' ).",
+          "impact": "Minor punctuation artifact from OCR that does not alter the substantive content but should be fixed for exact transcription."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "The visible table shows a two-column layout with a header row, a full-width title row '7.2. General services - overseas services', three distinct bulleted service rows each paired with 'Waived' in the right column, followed by numbered footnotes (1–14) each occupying full width beneath the table. Footnote 2 contains a multi-line bulleted sublist in the source.",
+        "extracted_observation": "Parsed rows preserve the two-column header, the full-width title row, and three separate service rows with their corresponding 'Waived' values (parsed_row_ids 2,3,4). Footnotes 1–14 are each represented as full-span parsed rows (parsed_row_ids 5–18). No source logical record appears split across multiple parsed rows.",
+        "reason": "All logical records (header, title row, each service row with its value, and each numbered footnote) are preserved as single parsed rows; multi-line bullets within footnote 2 were kept together in one full-span cell rather than split.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              2,
+              3,
+              4
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Three distinct bulleted services appear in the source, each on its own visual line with a corresponding 'Waived' in the right column.",
+            "extracted_observation": "Parsed rows 2–4 each contain one service in the left cell and 'Waived' in the right cell.",
+            "reason": "Each service and its 'Waived' value remain paired and were not split or merged incorrectly."
+          },
+          {
+            "parsed_row_ids": [
+              6
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Footnote 2 is a single numbered footnote in the source that spans multiple visual lines and includes its own bulleted sublist.",
+            "extracted_observation": "Parsed row 6 contains the entire footnote 2 content as one full-width cell (multi-line content consolidated).",
+            "reason": "Although line breaks and bullets were flattened, the entire footnote 2 content remains associated with one footnote row and was not split across multiple parsed rows."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.95,
+        "overall_score": 0.9
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "split_source_record:0"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p020_b0005",
+    "page": 20,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_19_table_body_5.jpg",
+    "page_image": "output/parsing/pages/page_020.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.55,
+      "overall_score": 0.48,
+      "rationale": "The extraction captured most rows and numeric values, but the parser split multiple single logical source records across several rows (breaking value-to-description associations) and produced several OCR garbles/truncations. Footnote bodies on the page were not captured. These structural and text errors reduce reliability for factual QA.",
+      "errors": [
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "The single bullet item in the source reads as one logical entry: '• Local handling charge for telegraphic transfer to your self-named HSBC accounts in different countries, submitted via HSBC Internet Banking/HSBC Mobile Banking' (rendered across wrapped lines but visually one bullet with value 'Waived' aligned to it).",
+          "extracted_observation": "Parser split this into parsed_row_ids 15 ('• Local handling charge for telegraphic transfer to your self-named HSBC' with value 'Waived'), 16 ('accounts in different countries, submitted via HSBC Internet Banking/HSBC' blank), and 17 ('Mobile Banking^4' blank).",
+          "impact": "Major: splitting the single logical record into multiple rows risks losing or mis-associating the fee waiver with the full descriptive text."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "The source shows one bullet item: '• Handling charge^5 to remitter raised by the overseas entities of the HSBC Group/overseas HSBC branches^6' with 'Waived' aligned to that bullet.",
+          "extracted_observation": "Parser split into parsed_row_id 18 ('• Handling charge^5 to remitter raised by the overseas entities of the' with value 'Waived') and parsed_row_id 19 ('HSBC Group/overseas HSBC branches^6' blank).",
+          "impact": "Major: split may separate the descriptive continuation from its associated value causing ambiguity about which text the 'Waived' applies to."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "The RTGS line in the source is one logical phrase: 'Each real time outward RTGS payment to the credit of an account held with other local banks' (wrapped across two visual lines) with subsequent transport-method bullets and fees.",
+          "extracted_observation": "Parser split this into parsed_row_id 22 ('Each real time outward RTGS payment to the credit of an account held with' blank) and parsed_row_id 23 ('other local banks' blank), with the via-method rows captured separately.",
+          "impact": "Major: splitting a single record across rows risks disconnecting the descriptive phrase from the method/fee rows and may confuse automated linking between description and fees."
+        },
+        {
+          "kind": "mapping",
+          "severity": "major",
+          "source_observation": "The FPS line in the source is a single logical record: 'Each Hong Kong dollar/Renminbi outward payment to the credit of an account held with other Participants^9' (wrapped across two lines) with method bullets beneath.",
+          "extracted_observation": "Parser split it into parsed_row_id 28 ('Each Hong Kong dollar/Renminbi outward payment to the credit of an' blank) and parsed_row_id 29 ('account held with other Participants^9' blank).",
+          "impact": "Major: same structural risk as above — continuation lines split into separate rows can break the association between the description and its fee rows."
+        },
+        {
+          "kind": "text",
+          "severity": "major",
+          "source_observation": "The source text clearly reads: 'Each inward payment from other Participants^9 and credited to an account with HSBC Premier' with the value 'Waived' aligned to it (visible in the table bottom of the Remittances/Interbank section).",
+          "extracted_observation": "Parser produced a garbled string in parsed_row_id 32: 'E <sub>w</sub>a<sub>it</sub>c<sub>h</sub>h <sub>H</sub> in<sub>S</sub>w<sub>B</sub>a<sub>C</sub>rd <sub>Pr</sub> p<sub>e</sub>a<sub>m</sub>ym<sub>ier</sub>ent from other Participants^9 and credited to an account' with value 'Waived'.",
+          "impact": "Major: OCR corruption of the description damages readability and automated text matching despite the correct 'Waived' value being captured."
+        },
+        {
+          "kind": "text",
+          "severity": "major",
+          "source_observation": "The source shows the Overdraft Protection interest rate value as 'HSBC Best Lending Rate +4% per annum'.",
+          "extracted_observation": "Parser output for parsed_row_id 44 is corrupted/truncated: 'H anSnBuCm Best Lending Rate +4% per' (missing 'annum' and garbled bank name).",
+          "impact": "Major: corrupted numeric/textual phrase and truncation may cause incorrect extraction of the interest-rate wording and makes automated consumption unsafe for that row."
+        },
+        {
+          "kind": "footnote",
+          "severity": "minor",
+          "source_observation": "The page contains footnote bodies at the bottom-left that correspond to the many superscript references in the table (e.g., notes 1–14 visible in the left column of the full page).",
+          "extracted_observation": "No footnote body text was captured/attached to the extracted table (footnotes array empty). Superscript markers remain inline but explanatory footnote text is missing.",
+          "impact": "Minor-to-moderate: missing footnote texts removes important clarifications that can affect interpretation of some fees/rules; automated consumers lack needed context."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "FAIL",
+        "source_observation": "Multiple visible table entries are single logical records that wrap across lines (indented continuation lines under one bullet or sentence). In the image these continuations are visually part of the same bullet/entry and are aligned/indented to indicate continuation rather than separate entries.",
+        "extracted_observation": "Parsed rows were split: examples include row groups [15,16,17], [18,19], [22,23], [28,29] where the continuation lines were emitted as separate parsed rows and only the first fragment holds the associated value.",
+        "reason": "Several single logical source records were split into multiple parsed rows with continuation fragments lacking the value cell; parsing therefore does not preserve source record–value relationships for these items.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              15,
+              16,
+              17
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "Visually one bullet line: 'Local handling charge for telegraphic transfer to your self-named HSBC accounts in different countries, submitted via HSBC Internet Banking/HSBC Mobile Banking' with 'Waived' aligned to that bullet.",
+            "extracted_observation": "parsed_row_id 15 contains the first fragment and the value 'Waived'; parsed_row_ids 16 and 17 are continuation fragments with blank values.",
+            "reason": "Continuation fragments were emitted as separate rows without the value, breaking the one-record-to-one-value mapping."
+          },
+          {
+            "parsed_row_ids": [
+              18,
+              19
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "One bullet in the source: 'Handling charge^5 to remitter raised by the overseas entities of the HSBC Group/overseas HSBC branches^6' with 'Waived'.",
+            "extracted_observation": "parsed_row_id 18 has the first fragment and 'Waived'; parsed_row_id 19 is the continuation fragment and is blank.",
+            "reason": "The sentence was split and the continuation was not attached to the same parsed record."
+          },
+          {
+            "parsed_row_ids": [
+              22,
+              23
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "RTGS description is a single sentence split across two visual lines: 'Each real time outward RTGS payment to the credit of an account held with other local banks'.",
+            "extracted_observation": "parsed_row_id 22 contains the first fragment (blank value) and parsed_row_id 23 contains the continuation (blank value); subsequent fee rows are separate.",
+            "reason": "Split of one logical description into multiple parsed rows without preserving the description as a single record."
+          },
+          {
+            "parsed_row_ids": [
+              28,
+              29
+            ],
+            "status": "FAIL",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": false,
+            "source_observation": "FPS description in source is one logical sentence wrapped across lines: 'Each Hong Kong dollar/Renminbi outward payment to the credit of an account held with other Participants^9'.",
+            "extracted_observation": "parsed_row_id 28 and parsed_row_id 29 split the phrase into two rows (both blank in value column), with method bullets following as separate rows.",
+            "reason": "Description wrapping was treated as separate rows, potentially breaking association with following fee rows."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.55,
+        "overall_score": 0.48
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "logical_row_integrity",
+          "group:0",
+          "split_source_record:0",
+          "group:1",
+          "split_source_record:1",
+          "group:2",
+          "split_source_record:2",
+          "group:3",
+          "split_source_record:3"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p021_b0003",
+    "page": 21,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_20_table_body_3.jpg",
+    "page_image": "output/parsing/pages/page_021.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.69,
+      "overall_score": 0.69,
+      "rationale": "Table content and row/column mapping are faithful to the source image. Headings, section rows (colspan), individual items and their fees/privileges are present and correctly associated. Only minor OCR/formatting issues (missing spaces, punctuation) were observed that do not change meaning or mapping. Footnote markers present and appear to match page footnotes.",
+      "errors": [
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "The ATM row on the source shows the phrase '...ATM network' followed by a superscript 13 and then the following text 'using HSBC Premier ATM Card...'.",
+          "extracted_observation": "Parsed cell concatenates the footnote marker and next word as 'network13using' (no space between '13' and 'using').",
+          "impact": "Low — cosmetic/spacing issue; meaning and footnote marker preserved."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "Parenthetical fee minimums are printed with a space before '(' on the page in places such as '(minimum HK$50)'.",
+          "extracted_observation": "Parsed text sometimes omits the space, e.g. 'deposited(minimum HK$50)'.",
+          "impact": "Low — formatting/spacing only; numeric values preserved."
+        },
+        {
+          "kind": "text",
+          "severity": "minor",
+          "source_observation": "The 'Waived' in the ATM row is shown with a superscript footnote marker (14) separated visually.",
+          "extracted_observation": "Parsed shows 'Waived14' (no separation), i.e. marker attached to the word.",
+          "impact": "Low — footnote marker retained but attached without spacing; does not affect footnote association."
+        }
+      ],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "Visual inspection shows distinct logical records (section headers, item bullets and their associated fee cells). Examples include: 'Change of repayment plan' with its description on next line; 'Request for each extra copy of documents' followed by bullet subitems; '6. Transaction fee for ATMs' as a section header then a single ATM withdrawal row with its fee; 'Cashier's order' with two separate service bullets each having its own fee/status.",
+        "extracted_observation": "Parsed rows preserve these logical groupings and associate each service/bullet with the correct fee cell (e.g. row_id 1 for Change of repayment plan with 'Waived'; row_id 2 for Request for each extra copy... with 'Waived'; row_id 4 for ATM withdrawal with 'Waived14'; row_id 6 and row_id 7 for the two cashier's order bullets with respective fees).",
+        "reason": "No source record was split across multiple parsed rows nor were separate source records merged in a way that breaks the association between a service description and its fee.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              1
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Change of repayment plan and the explanatory line below form one logical service entry.",
+            "extracted_observation": "Parsed row_id 1 contains both lines and the fee 'Waived'.",
+            "reason": "Service description and fee are preserved in one parsed row."
+          },
+          {
+            "parsed_row_ids": [
+              2
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Request for each extra copy of documents is one logical entry with multiple bullet subitems.",
+            "extracted_observation": "Parsed row_id 2 contains the header and concatenated bullet items with fee 'Waived'.",
+            "reason": "All subitems remain within the same parsed cell and the fee is correctly attached."
+          },
+          {
+            "parsed_row_ids": [
+              3,
+              4
+            ],
+            "status": "PASS",
+            "source_single_logical_record": null,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Section header '6. Transaction fee for ATMs' followed by one ATM withdrawal service line.",
+            "extracted_observation": "Parsed row_id 3 is the section header (colspan), parsed row_id 4 is the ATM withdrawal service row with 'Waived14'.",
+            "reason": "Section header and the service row are both preserved and correctly separated."
+          },
+          {
+            "parsed_row_ids": [
+              6,
+              7
+            ],
+            "status": "PASS",
+            "source_single_logical_record": false,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Under 'Cashier’s order' there are two distinct bullets: issue/repurchase at branches and issue/repurchase via standing instructions, each with own fee treatment.",
+            "extracted_observation": "Parsed row_id 6 contains the first bullet and its fee (HK$40...), parsed row_id 7 contains the second bullet with 'Waived'.",
+            "reason": "Parser kept the two bullets as separate rows, preserving the correct fee association for each."
+          },
+          {
+            "parsed_row_ids": [
+              9,
+              10,
+              11
+            ],
+            "status": "PASS",
+            "source_single_logical_record": null,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Coins paid-in header followed by two rows for 'Below 500 coins' and '500 coins or more' with their fees.",
+            "extracted_observation": "Parsed row_id 9 is the coins paid-in header (colspan), row_id 10 and row_id 11 are the two fee rows with 'Waived' and '1% ... (minimum HK$25)'.",
+            "reason": "Header and the two related fee rows preserved and correctly attached."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.95,
+        "overall_score": 0.95
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": false,
+        "blocked_by": [
+          "uncertain_source_group:2",
+          "uncertain_source_group:4"
+        ],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  },
+  {
+    "unit_id": "p021_b0004",
+    "page": 21,
+    "previous_score": null,
+    "previous_rule_score": null,
+    "previous_below_threshold": null,
+    "table_image": "output/parsing/images/page_20_table_body_4.jpg",
+    "page_image": "output/parsing/pages/page_021.png",
+    "judge": {
+      "assessable": true,
+      "body_score": 0.95,
+      "overall_score": 0.95,
+      "rationale": "Extraction accurately captured the table header, the grey spanning subheading '7.2. General services - overseas services', and the three bullet rows with their corresponding 'Waived' values. No missing, extra, or mis-mapped cells visible; no footnote markers are present in the table area to require attachment.",
+      "errors": [],
+      "limitations": [],
+      "logical_row_integrity": {
+        "status": "PASS",
+        "source_observation": "The source table shows a header row ('Items' | 'Special privileges'), a single grey full-width subheading row '7.2. General services - overseas services', and three distinct bullet items each with a corresponding 'Waived' entry in the right column.",
+        "extracted_observation": "Parsed rows 0-4 correspond to header (0), the colspan subheading (1), and three item rows (2,3,4). Each item row retains its right-column value 'Waived'.",
+        "reason": "Each visual source record (header, subheading, and each bullet item) is preserved as a single parsed row with its value cell attached; no source record is split across multiple parsed rows.",
+        "groups": [
+          {
+            "parsed_row_ids": [
+              0
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Top header row with two columns: 'Items' and 'Special privileges'.",
+            "extracted_observation": "Parsed row 0 contains 'Items' and 'Special privileges' as two header cells.",
+            "reason": "Header cells were preserved and mapped to two columns."
+          },
+          {
+            "parsed_row_ids": [
+              1
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Grey full-width subheading: '7.2. General services - overseas services' spanning both columns.",
+            "extracted_observation": "Parsed row 1 captured the subheading with colspan=2.",
+            "reason": "Subheading preserved as single row spanning both columns."
+          },
+          {
+            "parsed_row_ids": [
+              2
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Bullet: '• Apply overseas HSBC account online' with right-column value 'Waived'.",
+            "extracted_observation": "Parsed row 2 has the bullet text in left cell and 'Waived' in the right cell.",
+            "reason": "Item and its value are kept together in one row."
+          },
+          {
+            "parsed_row_ids": [
+              3
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Bullet: '• Assisted overseas HSBC account opening' with right-column value 'Waived'.",
+            "extracted_observation": "Parsed row 3 has the bullet text in left cell and 'Waived' in the right cell.",
+            "reason": "Item and its value are kept together in one row."
+          },
+          {
+            "parsed_row_ids": [
+              4
+            ],
+            "status": "PASS",
+            "source_single_logical_record": true,
+            "parsing_preserves_source_relationship": true,
+            "source_observation": "Bullet: '• Emergency encashment services' with right-column value 'Waived'.",
+            "extracted_observation": "Parsed row 4 has the bullet text in left cell and 'Waived' in the right cell.",
+            "reason": "Item and its value are kept together in one row."
+          }
+        ]
+      },
+      "model_scores": {
+        "body_score": 0.95,
+        "overall_score": 0.95
+      },
+      "logical_row_gate": {
+        "version": "logical_row_integrity_v1",
+        "passed": true,
+        "blocked_by": [],
+        "cap": 0.69
+      }
+    },
+    "cached": false
+  }
+]

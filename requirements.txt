@@ -1,0 +1,5 @@
+# Python 3.12; versions observed in the project environment.
+mineru==4.0.0
+openai==2.54.0
+pypdfium2==5.13.0
+Pillow==12.3.0

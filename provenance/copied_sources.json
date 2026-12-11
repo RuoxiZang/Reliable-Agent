@@ -1,0 +1,364 @@
+[
+  {
+    "source": "pdf/20231101-guide.pdf",
+    "destination": "data/20231101-guide.pdf",
+    "sha256": "f6a492d625c64ad45170696193eb26e060671bda7daf765d203196b008280950",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/markdown.md",
+    "destination": "output/parsing/markdown.md",
+    "sha256": "7a1606cec6979a9df62fb99be97097760a31a765ccd774ae64c264c18c240e62",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/structured_content.json",
+    "destination": "output/parsing/structured_content.json",
+    "sha256": "d96984d3412fbc9b6a714c9a254d74760479f3d364df3cae34b357a20408999c",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/units.json",
+    "destination": "output/parsing/units.json",
+    "sha256": "cd04df8167d3616b12cf0ebcefe0d1e5a1227dcdc559315b0f3633c18784a140",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/manifest.json",
+    "destination": "output/parsing/manifest.json",
+    "sha256": "1d25205d08af52a55abe3c595751ebe14263849629f8566ce9321ba3b33e7453",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_18_table_body_6.jpg",
+    "destination": "output/parsing/images/page_18_table_body_6.jpg",
+    "sha256": "54f9307cdc1fca1e3da1c79d037be0399b1665490301019357b172894325938a",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_17_table_body_1.jpg",
+    "destination": "output/parsing/images/page_17_table_body_1.jpg",
+    "sha256": "33c70e83a3fb4a51379ae85623e033513f46314a9e6e8962e7f29714b340bef1",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_9_table_body_4.jpg",
+    "destination": "output/parsing/images/page_9_table_body_4.jpg",
+    "sha256": "e44c735f930548e5c08277806c5f4a66618a0f38480b7e0f37a50e638558691e",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_6_table_body_3.jpg",
+    "destination": "output/parsing/images/page_6_table_body_3.jpg",
+    "sha256": "96c046cf2364a4858c444fef5246899c860f10a28217e3084b8b21397ae130fc",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_2_table_body_42.jpg",
+    "destination": "output/parsing/images/page_2_table_body_42.jpg",
+    "sha256": "feaa121b6e43ea2f1f499245079af6bded2a02edc05ac3dc50d0b8c2bd8baee7",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_18_table_body_5.jpg",
+    "destination": "output/parsing/images/page_18_table_body_5.jpg",
+    "sha256": "3089a3f124052507f1a5955e0759deebb1ff04ddaf61fa1f5e428a76f64bc124",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_13_table_body_2.jpg",
+    "destination": "output/parsing/images/page_13_table_body_2.jpg",
+    "sha256": "e60c72e2861ac33992947c27778e70c2fe6bb2a8e1a9f4b18f8d7f61dec5b6aa",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_9_table_body_3.jpg",
+    "destination": "output/parsing/images/page_9_table_body_3.jpg",
+    "sha256": "673f6672617a61243bc8a01bf89e272100e6f0f934b7ca87144337b0b99725ee",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_7_table_body_2.jpg",
+    "destination": "output/parsing/images/page_7_table_body_2.jpg",
+    "sha256": "9c8827fb61bf71c406f86498e8fb86d9357f5b12c84d67d2a7f69002d65cb68b",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_8_table_body_4.jpg",
+    "destination": "output/parsing/images/page_8_table_body_4.jpg",
+    "sha256": "345ddc460298104dac887d5ee8c860c6efa048392cc71d8a03c4e2b5431b54e5",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_16_table_body_1.jpg",
+    "destination": "output/parsing/images/page_16_table_body_1.jpg",
+    "sha256": "bbc84a1a49729cd626d4d6e03873448fd0fc23a1af50296a8d793a4a8b6d98db",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_19_table_body_5.jpg",
+    "destination": "output/parsing/images/page_19_table_body_5.jpg",
+    "sha256": "1efe3804b92281fc03af1790cfd5451cb73c7dc0c4e7b17429cf546054371296",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_12_table_body_3.jpg",
+    "destination": "output/parsing/images/page_12_table_body_3.jpg",
+    "sha256": "4fc0d199c07f928dabfd0548d12d1bfc8d0a07a0f33aa5e876e17752c8df0078",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_19_table_body_3.jpg",
+    "destination": "output/parsing/images/page_19_table_body_3.jpg",
+    "sha256": "580ea3d5c404c0605362732ecc38556a27c18ad0805394e6984358891ec687c8",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_4_table_body_1.jpg",
+    "destination": "output/parsing/images/page_4_table_body_1.jpg",
+    "sha256": "1924adf4f7943adb2a7836132357c37f2b970ead17103246cc3a024defc4d223",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_15_table_body_3.jpg",
+    "destination": "output/parsing/images/page_15_table_body_3.jpg",
+    "sha256": "8387da178a16ece4f2b4cda18ed0ced35f71baceb9dd483bd5ea075769ec1051",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_4_table_body_0.jpg",
+    "destination": "output/parsing/images/page_4_table_body_0.jpg",
+    "sha256": "fb8b8d8bbcb63e1e5ea20ca9dcac4667b1577470f0ea95d4ec8b4e90f660d861",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_20_table_body_3.jpg",
+    "destination": "output/parsing/images/page_20_table_body_3.jpg",
+    "sha256": "a10075bf97511bdd3d0ec6329274ce499ab3c93f2921486b5872e71233e92941",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_11_table_body_2.jpg",
+    "destination": "output/parsing/images/page_11_table_body_2.jpg",
+    "sha256": "6a19faceb22ec9ea2ec19012533de6ee1561bfee91fe469ac9ffec66f8828f01",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_20_table_body_4.jpg",
+    "destination": "output/parsing/images/page_20_table_body_4.jpg",
+    "sha256": "bc9ea263cef087ce97bd66ac202d0a10fb92eecf5fccd16f9cca513b36a4c185",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_14_table_body_3.jpg",
+    "destination": "output/parsing/images/page_14_table_body_3.jpg",
+    "sha256": "90bf07eaa3175953566c5adbbb1ab4a84d3b2da6b8d659275822a97560a91189",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_14_table_body_5.jpg",
+    "destination": "output/parsing/images/page_14_table_body_5.jpg",
+    "sha256": "1b96dd1a9407194e5f62c1cb979178ba4af3c9ccd0d3e90fe2e9ee33b92f48cc",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_10_table_body_11.jpg",
+    "destination": "output/parsing/images/page_10_table_body_11.jpg",
+    "sha256": "089fbce46ad3ac1d1413a5524c6a693d0b04fdcc99096181fc60146d2b234298",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_14_table_body_7.jpg",
+    "destination": "output/parsing/images/page_14_table_body_7.jpg",
+    "sha256": "0e659b6935e3b8c6b2187277ff8a04c4cecf3c890e5d39448956f4355d29b3de",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_10_table_body_3.jpg",
+    "destination": "output/parsing/images/page_10_table_body_3.jpg",
+    "sha256": "4d3dcb20615b8a9ec7b9b76da72f85b0653e5709584f13b85688a3425cd05bb4",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/images/page_5_table_body_4.jpg",
+    "destination": "output/parsing/images/page_5_table_body_4.jpg",
+    "sha256": "1b9289f66ada7afd579961a0ffd93cf0571ad1b3ffedd70d7622f815fa9c9f32",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/units_with_confidence_final.json",
+    "destination": "output/qa_context/units_with_confidence_final.json",
+    "sha256": "620721b4cbce87bacb84ec4c59e295cfcfdf9f922c554c30fdcfe5ffba923fde",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/llm_context_units_final.json",
+    "destination": "output/qa_context/llm_context_units_final.json",
+    "sha256": "cd73ead5e11a05b8c1aa14d23f8d27f6699173a7b953eb247e879c6375cc206b",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/confidence_summary_final.json",
+    "destination": "output/qa_context/confidence_summary_final.json",
+    "sha256": "c077451fdf9aebd0262feb85eb58927841eaa1039a376fc4d6686c87a4b34712",
+    "mode": "verbatim"
+  },
+  {
+    "source": "output/20231101-guide/standard/non_table_confidence_reviewed.json",
+    "destination": "output/confidence/non_table_units.json",
+    "sha256": "37dec61d108d586ad5491276e4ab27cd898aa25c70dacd5b5de7f4653369fb97",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/results.json",
+    "destination": "output/confidence/whole_tables/recorded_results.json",
+    "sha256": "ef3622c45b7912df53b42e56ea582014a6c9009b9f909d350abb4ec816e20538",
+    "mode": "image_path_metadata_relocated",
+    "submission_sha256": "6f95199158a3a1496a574aea744e80672270b07b670f516411387cb7f9c7151c",
+    "unchanged_fields": "unit_id, page, all judgments, scores and model observations"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_003.png",
+    "destination": "output/parsing/pages/page_003.png",
+    "sha256": "3ed3c0f2c028b9d3a603e2049f332e709d13c19cbd6d7cc109d532a705adb302",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_005.png",
+    "destination": "output/parsing/pages/page_005.png",
+    "sha256": "e7f825f656b9c40dd847ca59680002eb354c94a823c096cd5f0558617856c856",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_006.png",
+    "destination": "output/parsing/pages/page_006.png",
+    "sha256": "e7cd4a1d3782035957d095816ca15bc678d567c1a0db4d3611addd552e92bcfc",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_007.png",
+    "destination": "output/parsing/pages/page_007.png",
+    "sha256": "f60018cb4af218ced85efe35c4cd909b3d4089a22a946410ca2fa0d99e6d4bcf",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_008.png",
+    "destination": "output/parsing/pages/page_008.png",
+    "sha256": "86211d92999d0217395c7234fb12a9bfa7877b6c27f8054025f0263312be9455",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_009.png",
+    "destination": "output/parsing/pages/page_009.png",
+    "sha256": "e3a51605a18d77b980d82e37f3a409bf9ddc4cffce04b5edaccca2924c3c3a1d",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_010.png",
+    "destination": "output/parsing/pages/page_010.png",
+    "sha256": "c2d29bd0d87eed94de7007db41249888b5075e581e80fbe2bcdd652826519519",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_011.png",
+    "destination": "output/parsing/pages/page_011.png",
+    "sha256": "9a749dbd0ff39f33aba62ab3888cb5bcdbe48e9d9113a777a499716e86bbedf8",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_012.png",
+    "destination": "output/parsing/pages/page_012.png",
+    "sha256": "8406f16c3a358f811dd0c16c38203dd981858c05a53c8369499ad27bc3a2fdfb",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_013.png",
+    "destination": "output/parsing/pages/page_013.png",
+    "sha256": "7362740e456414e029562d19ad38cc8ba798afbefebac77fca317be051390822",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_014.png",
+    "destination": "output/parsing/pages/page_014.png",
+    "sha256": "5c803fbdd7855814afdf1ce0fe8a035a62604482a9dd35e29d0afc202ca052b2",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_015.png",
+    "destination": "output/parsing/pages/page_015.png",
+    "sha256": "f5eb16d2ef10e6f1668486a6161f5ae966edd276049ac924ded70f8f3ee32a03",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_016.png",
+    "destination": "output/parsing/pages/page_016.png",
+    "sha256": "f8ad6fab3c0b7ec63fb663c59cafb9b5e2cb64c01a83298bcd9dc7202030595c",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_017.png",
+    "destination": "output/parsing/pages/page_017.png",
+    "sha256": "5428cef1313c75315d9831a102b9d8d2232556bc8f85660e2bff3e63f1b27008",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_018.png",
+    "destination": "output/parsing/pages/page_018.png",
+    "sha256": "155924790b8a951f87b79c128957cf4e76b16169c95c00f4784e1d0933fc2772",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_019.png",
+    "destination": "output/parsing/pages/page_019.png",
+    "sha256": "1b15169ccb21650e7e22dd8d226dfe7dff6c682a1211f45d9f267ae7534413c0",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_020.png",
+    "destination": "output/parsing/pages/page_020.png",
+    "sha256": "514bdb0cfa4ae0159f38424e92e7fcf0ea73f2b4b7e7699995a191d2b305ed4c",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/images/page_021.png",
+    "destination": "output/parsing/pages/page_021.png",
+    "sha256": "6576ed447e99be1566a508e364a574161ee13a75c4cf8e49dd4e7c6eb5c4a2cd",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/questions_33_human_reviewed.json",
+    "destination": "evaluation/qa/questions.json",
+    "sha256": "3aaaa05533d5815e370e0a9a8274633b1546c586e4d40dea2c2517ca4a9134a0",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/full_context_33_human_reviewed/results.json",
+    "destination": "evaluation/qa/results.json",
+    "sha256": "9c7512e90516466791e274f19f5290227f413b1a4b81ada323667442cbb69120",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/full_context_33_human_reviewed/summary.json",
+    "destination": "evaluation/qa/recorded_summary.json",
+    "sha256": "26c06637d02f325369eb5d12031586b2e09995d97453dff294927171cee6e65e",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/full_context_33_human_reviewed/results.md",
+    "destination": "evaluation/qa/recorded_results.md",
+    "sha256": "3fb7ae0a1e6043674f3d324ac4d38365c55de5841f31fcee97389dc2c00820ed",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/table_vision_logical_rows/judge_prompt.txt",
+    "destination": "prompts/whole_table.txt",
+    "sha256": "0fa87d426044a902df0f0330ec816782b1f234f1d53691c2e25c61fb1232c06a",
+    "mode": "verbatim"
+  },
+  {
+    "source": "evaluation/adaptive_tables_source_guard/judge_prompt.txt",
+    "destination": "prompts/subunit_judge.txt",
+    "sha256": "9f78f4bf9ea97bff67c3b285300a90baca2e1e6dc95e91322365c74f90f0b1be",
+    "mode": "verbatim"
+  }
+]
